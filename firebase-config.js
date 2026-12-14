@@ -1,8 +1,7 @@
-// Dán cấu hình Firebase của nhóm vào đây (xem HUONG_DAN.md, bước 4).
 window.FB_CONFIG = {
-  apiKey: "DAN_VAO_DAY",
-  authDomain: "DAN_VAO_DAY",
-  databaseURL: "DAN_VAO_DAY",
-  projectId: "DAN_VAO_DAY",
-  appId: "DAN_VAO_DAY"
+  apiKey: "AIzaSyCWJMkhMl-N7vnv16w_cQfozWcLLsGCld4",
+  authDomain: "hai-trinh-hoang-847b8.firebaseapp.com",
+  databaseURL: "https://hai-trinh-hoang-847b8-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "hai-trinh-hoang-847b8",
+  appId: "1:662461672005:web:aabee7195c75b38429112c"
 };

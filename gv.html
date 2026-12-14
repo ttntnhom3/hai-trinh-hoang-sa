@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Hải trình và tư liệu lịch sử Hoàng Sa, Trường Sa – Trang giáo viên</title>
+<style>
+:root{--bg:#f2f7fc;--card:#fff;--ink:#102a43;--mut:#486581;--pri:#1C7ED6;--acc:#F2A541;--ok:#2b8a3e;--bad:#c92a2a;--line:#d9e2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b2a;--card:#15263a;--ink:#e6f1ff;--mut:#9fb3c8;--pri:#4DABF7;--acc:#F2A541;--ok:#51cf66;--bad:#ff8787;--line:#243b53}}
+:root[data-theme="dark"]{--bg:#0d1b2a;--card:#15263a;--ink:#e6f1ff;--mut:#9fb3c8;--pri:#4DABF7;--acc:#F2A541;--ok:#51cf66;--bad:#ff8787;--line:#243b53}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(16,42,67,.06)}
+h1{font-size:21px;margin:0 0 8px}h2{font-size:17px;margin:0 0 8px}
+button{font:inherit;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;margin:3px 4px 3px 0;transition:opacity .2s}
+button:hover{opacity:.92}
+button.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}button.on{background:var(--ok)}button.d{background:var(--bad)}
+input,select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.code{font-size:40px;font-weight:700;letter-spacing:6px;color:var(--pri)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:70px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.m{color:var(--mut);font-size:14px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.r{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0}
+.star{color:var(--acc);font-weight:700}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body><div class="w" id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MN=[
+  'Biển Đông và vùng biển Việt Nam',
+  'Các vùng biển theo Luật Biển',
+  'Căn cứ pháp lí và các hiệp định',
+  'Dòng thời gian xác lập chủ quyền',
+  'Giải mã tư liệu',
+  'Kéo thả các vùng biển'
+];
+let db,uid,code='',off=0,ST={},CT={};
+const ref=p=>db.ref('rooms/'+code+(p?'/'+p:''));
+async function boot(){
+  if(typeof firebase=='undefined'||!window.FB_CONFIG||/DAN_VAO/.test(FB_CONFIG.apiKey)){
+    app.innerHTML='<div class="c"><h1>Chưa cấu hình Firebase</h1><p>Hãy làm theo HUONG_DAN.md rồi dán cấu hình vào firebase-config.js.</p><p class="m">Học sinh vẫn có thể chơi tự do tại <a href="index.html">trang trò chơi</a>.</p></div>';
+    return;
+  }
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(FB_CONFIG);
+    await firebase.auth().signInAnonymously();
+    uid=firebase.auth().currentUser.uid;
+    db=firebase.database();
+    db.ref('.info/serverTimeOffset').on('value',s=>off=s.val()||0);
+  }catch(e){
+    app.innerHTML='<div class="c"><h1>Không kết nối được Firebase</h1><p>'+esc(e.message||e)+'</p><p class="m">Kiểm tra: đã bật Anonymous trong Authentication, và cấu hình trong firebase-config.js đúng.</p></div>';
+    return;
+  }
+  login('');
+}
+function login(err){
+  const last=localStorage.getItem('gvcode')||'';
+  app.innerHTML=`<div class="c"><h1>⛵ Hải trình và tư liệu lịch sử Hoàng Sa, Trường Sa – Giáo viên</h1><p>Tạo một lớp mới, rồi đọc mã lớp cho học sinh nhập khi vào chơi.</p><button onclick="newRoom()">Tạo lớp mới</button><h2 style="margin-top:14px">Mở lại lớp đã tạo</h2><input id="oc" placeholder="Mã lớp" value="${esc(last)}" style="width:130px;text-transform:uppercase"> <button class="s" onclick="openRoom($('#oc').value)">Mở lớp</button><p class="m" style="color:var(--bad)">${esc(err)}</p><p class="m">Lưu ý: hãy luôn dùng cùng một trình duyệt trên cùng một máy để giữ quyền điều khiển lớp.</p></div>`;
+}
+async function newRoom(){
+  const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let c='';
+  for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];
+  code=c;
+  try{
+    await ref('owner').set(uid);
+    await ref('ctl').set({start:false,pause:false,maxM:0,free:false});
+    localStorage.setItem('gvcode',code);
+    dash();
+  }catch(e){
+    login('Không tạo được lớp: '+(e.message||e));
+  }
+}
+async function openRoom(c){
+  c=(c||'').trim().toUpperCase();
+  if(!c)return;
+  code=c;
+  try{
+    const o=await ref('owner').once('value');
+    if(!o.exists())return login('Mã lớp không tồn tại.');
+    if(o.val()!==uid)return login('Lớp này do trình duyệt khác tạo, bạn không có quyền điều khiển.');
+    localStorage.setItem('gvcode',code);
+    dash();
+  }catch(e){
+    login(String(e.message||e));
+  }
+}
+function ctl(o){ref('ctl').update(o).catch(e=>alert('Không gửi được lệnh: '+(e.message||e)))}
+function dash(){
+  app.innerHTML=`<div class="c"><div class="m">Mã lớp (đọc cho học sinh)</div><div class="code">${esc(code)}</div><div id="sm" class="m"></div></div>
+<div class="c"><h2>Điều khiển lớp (master control)</h2><div id="cc"></div>
+<div style="margin-top:8px">Mở các màn đến: <select id="mx" onchange="ctl({maxM:+this.value})">${MN.map((n,i)=>`<option value="${i}">Màn ${i+1} – ${esc(n)}</option>`).join('')}</select></div>
+<div style="margin-top:8px"><input id="mt" placeholder="Thông báo gửi cả lớp" style="width:min(380px,100%)" maxlength="140"> <button onclick="sendMsg()">Gửi thông báo</button></div>
+<div style="margin-top:8px"><button class="s" onclick="csv()">Tải bảng điểm (CSV)</button><button class="d" onclick="clr()">Xóa danh sách học sinh</button><button class="s" onclick="login('')">Đổi lớp</button></div></div>
+<div class="c"><h2>Học sinh đang tham gia</h2><div style="overflow-x:auto" id="tb"></div></div><div class="g"><div class="c"><h2>Nội dung cả lớp hay sai</h2><div id="er"></div></div></div>`;
+  ref('students').on('value',s=>{ST=s.val()||{};rt()});
+  ref('ctl').on('value',s=>{CT=s.val()||{};rc()});
+  setInterval(rt,5000);
+}
+function rc(){
+  const b=(t,on,f,cls)=>`<button class="${on?'on':cls||''}" onclick="${f}">${t}</button>`;
+  $('#cc').innerHTML=b(CT.start?'✔ Lớp đã bắt đầu':'▶ Bắt đầu lớp (cho học sinh vào chơi)',CT.start,'ctl({start:true})')+b(CT.pause?'▶ Tiếp tục cả lớp':'⏸ Tạm dừng cả lớp',false,`ctl({pause:${!CT.pause}})`,CT.pause?'':'s')+b(CT.free?'✔ Đang cho di chuyển tự do giữa các màn':'Cho phép di chuyển tự do giữa các màn',CT.free,`ctl({free:${!CT.free}})`,CT.free?'':'s');
+  if($('#mx'))$('#mx').value=CT.maxM||0;
+}
+function sendMsg(){const t=$('#mt').value.trim();if(!t)return;ctl({msg:{id:Date.now(),text:t}});$('#mt').value=''}
+function clr(){if(confirm('Xóa toàn bộ danh sách học sinh của lớp này?'))ref('students').remove().catch(e=>alert(e.message))}
+const rows=()=>Object.values(ST).map(d=>{
+  const r=(d.r||[]);
+  return{
+    n:String(d.n||'Ẩn danh'),
+    m:+d.m||0,
+    q:+d.q||0,
+    nq:+d.nq||0,
+    sc:+d.sc||0,
+    done:r.slice(0,6).filter(x=>x>0).length,
+    st:r.slice(0,6).reduce((a,x)=>a+(+x||0),0),
+    on:(Date.now()+off-(+d.t||0))<45000,
+    er:Object.entries(d.er||{}).sort((a,b)=>b[1]-a[1])
+  };
+}).sort((a,b)=>b.sc-a.sc);
+function rt(){
+  if(!$('#tb'))return;
+  const R=rows(),n=R.filter(x=>x.on).length;
+  $('#sm').textContent=`${R.length} học sinh · ${n} đang trực tuyến · điểm trung bình ${R.length?Math.round(R.reduce((a,x)=>a+x.sc,0)/R.length):0}`;
+  $('#tb').innerHTML=R.length?`<table><tr><th>Tên</th><th>Tiến độ</th><th>Đang ở</th><th>Sao</th><th>Điểm</th><th>Hay sai</th></tr>${R.map(x=>`<tr><td><span class="dot" style="background:${x.on?'var(--ok)':'var(--mut)'}"></span>${esc(x.n)}</td><td><div class="bar"><i style="width:${Math.min(100,x.done/6*100)}%"></i></div>${x.done}/6 màn</td><td>Màn ${x.m+1}${x.nq?` · câu ${x.q}/${x.nq}`:''}</td><td class="star">${x.st} ★</td><td><b>${x.sc}</b></td><td class="m">${esc(x.er.slice(0,2).map(e=>e[0]+' ('+e[1]+')').join(', '))}</td></tr>`).join('')}</table>`:'<p class="m">Chưa có học sinh nào vào lớp.</p>';
+  const E={};
+  R.forEach(x=>x.er.forEach(([k,v])=>E[k]=(E[k]||0)+v));
+  $('#er').innerHTML=Object.entries(E).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="r"><span>${esc(k)}</span><b>${v}</b></div>`).join('')||'<p class="m">Chưa có lỗi nào.</p>';
+}
+function csv(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const t='\ufeffTên,Màn hiện tại,Màn đã xong,Sao,Điểm,Nội dung hay sai\n'+rows().map(x=>[q(x.n),x.m+1,x.done,x.st,x.sc,q(x.er.slice(0,3).map(e=>e[0]+' ('+e[1]+')').join('; '))].join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));
+  a.download='ket-qua-'+code+'.csv';
+  a.click();
+}
+boot();
+</script></body></html>

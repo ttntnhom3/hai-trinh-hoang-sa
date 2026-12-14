@@ -1,0 +1,830 @@
+{
+  "meta": {
+    "ten_game": "Hải trình và tư liệu lịch sử Hoàng Sa, Trường Sa",
+    "doi_tuong": "Học sinh lớp 8, môn Lịch sử và Địa lí",
+    "pham_vi_noi_dung": "Chương 4 (Bài 11, các trang đã đọc 145–150) và Chủ đề chung 2 (trang 164–170) của sách giáo khoa Lịch sử và Địa lí 8, bộ Kết nối tri thức với cuộc sống",
+    "quy_tac": [
+      "Chỉ dùng nội dung trong file này; không tự bịa hay bổ sung sự kiện, năm, địa danh, số liệu.",
+      "Mỗi câu hỏi hiển thị nguồn: tên sách và số trang.",
+      "Không dùng tên đơn vị hành chính cấp tỉnh trong sách (số liệu năm 2022) vì đã có thay đổi sau năm 2025.",
+      "Không tự vẽ bản đồ; chỉ dùng ảnh từ sách giáo khoa có ghi nguồn."
+    ],
+    "luu_y": "Mọi câu chữ trong file được diễn đạt lại từ sách giáo khoa. Nhóm cần đối chiếu từng mục với trang ghi kèm (đặc biệt các thẻ T3, T8) trước khi dùng. Tuyệt đối không thêm nội dung ngoài file này."
+  },
+  "nguon": [
+    {
+      "id": "S1",
+      "trich_dan": "Vũ Minh Giang, Nghiêm Đình Vỳ, Trịnh Đình Tùng, Nguyễn Ngọc Cơ, Đào Tuấn Thành, Hoàng Thanh Tú, Đào Ngọc Hùng, Bùi Thị Thanh Dung, Phạm Thị Thu Phương, & Phí Công Việt. (2022). Lịch sử và Địa lí 8 (Bộ sách Kết nối tri thức với cuộc sống). Nhà xuất bản Giáo dục Việt Nam."
+    },
+    {
+      "id": "S2",
+      "trich_dan": "Quốc hội. (2012). Luật Biển Việt Nam (Luật số 18/2012/QH13, ngày 21 tháng 6 năm 2012)."
+    },
+    {
+      "id": "S3",
+      "trich_dan": "Bộ Ngoại giao. (2013). Chủ quyền của Việt Nam đối với hai quần đảo Hoàng Sa và Trường Sa. Nhà xuất bản Tri thức. (Được sách giáo khoa trích dẫn ở trang 169)"
+    },
+    {
+      "id": "S4",
+      "trich_dan": "Nguyễn Quang Ngọc (Chủ biên). (2019). Vùng đất Nam Bộ, Tập IV. Nhà xuất bản Chính trị quốc gia Sự thật. (Được sách giáo khoa trích dẫn ở trang 169)"
+    }
+  ],
+  "tang_1_on_tap": {
+    "man_1_bien_dong_va_vung_bien_viet_nam": {
+      "tieu_de": "Hải trình 1: Biển Đông và vùng biển Việt Nam",
+      "cau_hoi": [
+        {
+          "id": "A1",
+          "muc_do": 1,
+          "hoi": "Biển Đông thuộc đại dương nào?",
+          "lua_chon": [
+            "Thái Bình Dương",
+            "Ấn Độ Dương",
+            "Đại Tây Dương",
+            "Bắc Băng Dương"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Biển Đông là một biển thuộc Thái Bình Dương.",
+          "goi_y_khi_sai": "Hãy xem lại mục 1 (Khái quát về phạm vi Biển Đông).",
+          "nguon": {
+            "id": "S1",
+            "trang": "145"
+          }
+        },
+        {
+          "id": "A2",
+          "muc_do": 1,
+          "hoi": "Diện tích Biển Đông khoảng bao nhiêu?",
+          "lua_chon": [
+            "Khoảng 3,44 triệu km²",
+            "Khoảng 1 triệu km²",
+            "Khoảng 100 nghìn km²",
+            "Khoảng 10 triệu km²"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Biển Đông có diện tích khoảng 3,44 triệu km², lớn thứ hai ở Thái Bình Dương và thứ ba trên thế giới.",
+          "goi_y_khi_sai": "Con số khoảng 1 triệu km² là diện tích vùng biển của Việt Nam (trang 146), không phải của cả Biển Đông.",
+          "nguon": {
+            "id": "S1",
+            "trang": "145"
+          }
+        },
+        {
+          "id": "A3",
+          "muc_do": 2,
+          "hoi": "Nước nào sau đây KHÔNG nằm trong danh sách các nước có chung Biển Đông với Việt Nam theo sách giáo khoa?",
+          "lua_chon": [
+            "Nhật Bản",
+            "Thái Lan",
+            "Cam-pu-chia",
+            "Phi-líp-pin"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Sách liệt kê các nước chung Biển Đông với Việt Nam: Trung Quốc, Phi-líp-pin, In-đô-nê-xi-a, Bru-nây, Ma-lai-xi-a, Xin-ga-po, Thái Lan, Cam-pu-chia. Nhật Bản không có trong danh sách.",
+          "goi_y_khi_sai": "Hãy đối chiếu từng nước với Hình 11.1 và danh sách ở mục 1.",
+          "nguon": {
+            "id": "S1",
+            "trang": "145"
+          }
+        },
+        {
+          "id": "A4",
+          "muc_do": 1,
+          "hoi": "Vùng biển của Việt Nam có diện tích khoảng bao nhiêu?",
+          "lua_chon": [
+            "Khoảng 1 triệu km²",
+            "Khoảng 3,44 triệu km²",
+            "Khoảng 100 nghìn km²",
+            "Khoảng 10 triệu km²"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Vùng biển Việt Nam có diện tích khoảng 1 triệu km², gấp hơn ba lần diện tích phần đất liền.",
+          "goi_y_khi_sai": "3,44 triệu km² là diện tích cả Biển Đông, còn vùng biển của Việt Nam nhỏ hơn.",
+          "nguon": {
+            "id": "S1",
+            "trang": "146"
+          }
+        },
+        {
+          "id": "A5",
+          "muc_do": 2,
+          "hoi": "Theo Công ước Liên hợp quốc về Luật Biển 1982 và Luật Biển Việt Nam 2012, Việt Nam có mấy loại vùng biển được nêu trong sách?",
+          "lua_chon": [
+            "5 loại",
+            "3 loại",
+            "4 loại",
+            "6 loại"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Có 5 vùng biển: nội thủy, lãnh hải, vùng tiếp giáp lãnh hải, vùng đặc quyền kinh tế và vùng thềm lục địa.",
+          "goi_y_khi_sai": "Hãy đếm lại các vùng biển ở mục 2.",
+          "nguon": {
+            "id": "S1",
+            "trang": "146"
+          }
+        },
+        {
+          "id": "A6",
+          "muc_do": 1,
+          "hoi": "Quần đảo Hoàng Sa và quần đảo Trường Sa nằm ở đâu theo sách giáo khoa?",
+          "lua_chon": [
+            "Ở giữa Biển Đông",
+            "Trong vịnh Bắc Bộ",
+            "Trong vịnh Thái Lan",
+            "Ở ven bờ miền Trung"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Sách nêu vùng biển Việt Nam có hàng nghìn hòn đảo lớn nhỏ, trong đó có quần đảo Hoàng Sa và quần đảo Trường Sa ở giữa Biển Đông.",
+          "goi_y_khi_sai": "Hãy quan sát Hình 11.1 và đọc lại mục 1 của Chủ đề chung 2.",
+          "nguon": {
+            "id": "S1",
+            "trang": "164"
+          }
+        }
+      ]
+    },
+    "man_2_cac_vung_bien": {
+      "tieu_de": "Hải trình 2: Các vùng biển theo Luật Biển",
+      "cau_hoi": [
+        {
+          "id": "B1",
+          "muc_do": 1,
+          "hoi": "Nội thủy nằm ở vị trí nào so với đường cơ sở?",
+          "lua_chon": [
+            "Phía trong đường cơ sở",
+            "Phía ngoài đường cơ sở, rộng 12 hải lí",
+            "Phía ngoài lãnh hải",
+            "Dưới đáy biển"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Nội thủy là vùng nước tiếp giáp với bờ biển, ở phía trong đường cơ sở và là bộ phận lãnh thổ của Việt Nam.",
+          "goi_y_khi_sai": "Nội thủy nằm trong, còn các vùng khác tính ra phía biển.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "B2",
+          "muc_do": 2,
+          "hoi": "Lãnh hải có chiều rộng bao nhiêu và tính từ đâu?",
+          "lua_chon": [
+            "12 hải lí tính từ đường cơ sở",
+            "12 hải lí tính từ ranh giới ngoài của lãnh hải",
+            "24 hải lí tính từ bờ biển",
+            "200 hải lí tính từ đường cơ sở"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Lãnh hải rộng 12 hải lí tính từ đường cơ sở ra phía biển.",
+          "goi_y_khi_sai": "12 hải lí tính từ ranh giới ngoài của lãnh hải là cách tính của vùng tiếp giáp lãnh hải.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "B3",
+          "muc_do": 2,
+          "hoi": "Vùng tiếp giáp lãnh hải rộng 12 hải lí và được tính từ đâu?",
+          "lua_chon": [
+            "Từ ranh giới ngoài của lãnh hải",
+            "Từ đường cơ sở",
+            "Từ bờ biển",
+            "Từ mép ngoài thềm lục địa"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Vùng tiếp giáp lãnh hải tiếp liền và nằm ngoài lãnh hải, rộng 12 hải lí tính từ ranh giới ngoài của lãnh hải.",
+          "goi_y_khi_sai": "Hãy nhớ: lãnh hải tính từ đường cơ sở, còn vùng tiếp giáp tính nối tiếp từ ranh giới ngoài của lãnh hải.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "B4",
+          "muc_do": 2,
+          "hoi": "Vùng đặc quyền kinh tế hợp với lãnh hải thành vùng biển rộng bao nhiêu tính từ đường cơ sở?",
+          "lua_chon": [
+            "200 hải lí",
+            "12 hải lí",
+            "24 hải lí",
+            "350 hải lí"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Vùng đặc quyền kinh tế hợp với lãnh hải thành một vùng biển có chiều rộng 200 hải lí tính từ đường cơ sở.",
+          "goi_y_khi_sai": "350 hải lí chỉ xuất hiện khi nói về giới hạn tối đa của thềm lục địa trong một số trường hợp.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "B5",
+          "muc_do": 3,
+          "hoi": "Ranh giới ngoài của lãnh hải là gì đối với Việt Nam?",
+          "lua_chon": [
+            "Biên giới quốc gia trên biển",
+            "Đường cơ sở",
+            "Ranh giới của vùng đặc quyền kinh tế",
+            "Mép ngoài thềm lục địa"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Ranh giới ngoài của lãnh hải là biên giới quốc gia trên biển của Việt Nam.",
+          "goi_y_khi_sai": "Hãy đọc lại định nghĩa lãnh hải ở trang 149.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "B6",
+          "muc_do": 3,
+          "hoi": "Một hải lí bằng bao nhiêu mét?",
+          "lua_chon": [
+            "1 852 m",
+            "1 000 m",
+            "1 609 m",
+            "12 000 m"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Theo ghi chú ở Hình 11.2, 1 hải lí bằng 1 852 m.",
+          "goi_y_khi_sai": "Hãy xem ghi chú dưới Hình 11.2.",
+          "nguon": {
+            "id": "S1",
+            "trang": "147"
+          }
+        },
+        {
+          "id": "B7",
+          "muc_do": 3,
+          "hoi": "Nếu mép ngoài rìa lục địa cách đường cơ sở chưa đến 200 hải lí thì thềm lục địa được kéo dài đến đâu?",
+          "lua_chon": [
+            "Đến 200 hải lí tính từ đường cơ sở",
+            "Đến 12 hải lí tính từ đường cơ sở",
+            "Đến 24 hải lí",
+            "Đến bờ biển"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Trong trường hợp này, thềm lục địa được kéo dài đến 200 hải lí tính từ đường cơ sở.",
+          "goi_y_khi_sai": "Hãy đọc lại định nghĩa thềm lục địa ở trang 149.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        }
+      ]
+    },
+    "man_3_phap_li_va_hiep_dinh": {
+      "tieu_de": "Hải trình 3: Căn cứ pháp lí và các hiệp định",
+      "cau_hoi": [
+        {
+          "id": "C1",
+          "muc_do": 2,
+          "hoi": "Đường cơ sở để tính chiều rộng lãnh hải của lục địa Việt Nam là đường nào?",
+          "lua_chon": [
+            "Đường thẳng gãy khúc nối các điểm từ 0 đến A11",
+            "Đường bờ biển tự nhiên",
+            "Đường đẳng sâu 2 500 m",
+            "Đường kinh tuyến 110°Đ"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Đường cơ sở để tính chiều rộng lãnh hải Việt Nam là đường thẳng gãy khúc nối liền các điểm từ 0 đến A11 (Bảng 11.1).",
+          "goi_y_khi_sai": "Hãy xem Bảng 11.1 và Hình 11.3.",
+          "nguon": {
+            "id": "S1",
+            "trang": "147"
+          }
+        },
+        {
+          "id": "C2",
+          "muc_do": 2,
+          "hoi": "Hai vịnh biển quan trọng trong vùng biển Việt Nam là gì?",
+          "lua_chon": [
+            "Vịnh Thái Lan và vịnh Bắc Bộ",
+            "Vịnh Hạ Long và vịnh Cam Ranh",
+            "Vịnh Nha Trang và vịnh Vân Phong",
+            "Vịnh Thái Lan và vịnh Ben-gan"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Hai vịnh quan trọng là vịnh Thái Lan và vịnh Bắc Bộ.",
+          "goi_y_khi_sai": "Hãy đọc lại phần cuối trang 149.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "C3",
+          "muc_do": 3,
+          "hoi": "Hiệp định Phân định vịnh Bắc Bộ giữa Việt Nam và Trung Quốc được kí vào ngày nào?",
+          "lua_chon": [
+            "25 - 12 - 2000",
+            "25 - 12 - 1982",
+            "25 - 12 - 2012",
+            "25 - 12 - 1992"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Ngày 25 - 12 - 2000, Việt Nam và Trung Quốc kí Hiệp định Phân định vịnh Bắc Bộ.",
+          "goi_y_khi_sai": "Năm 1982 là năm của Công ước Liên hợp quốc về Luật Biển, năm 2012 là năm của Luật Biển Việt Nam.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "C4",
+          "muc_do": 3,
+          "hoi": "Đường phân định vịnh Bắc Bộ giữa Việt Nam và Trung Quốc được xác định qua bao nhiêu điểm?",
+          "lua_chon": [
+            "21 điểm",
+            "11 điểm",
+            "12 điểm",
+            "25 điểm"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Đường phân định được xác định qua 21 điểm nối tuần tự với nhau bằng các đoạn thẳng.",
+          "goi_y_khi_sai": "Hãy xem Hình 11.4 và trang 149.",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "C5",
+          "muc_do": 2,
+          "hoi": "Văn bản nào được sách nêu là cơ sở pháp lí để các quốc gia khẳng định và bảo vệ chủ quyền, quyền và lợi ích hợp pháp trên biển?",
+          "lua_chon": [
+            "Công ước Liên hợp quốc về Luật Biển 1982",
+            "Luật Biên giới quốc gia 2003",
+            "Hiệp định phân định vịnh Bắc Bộ",
+            "Bộ Quy tắc ứng xử trên Biển Đông (COC)"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Công ước Liên hợp quốc về Luật Biển 1982 là cơ sở pháp lí để các quốc gia khẳng định và bảo vệ chủ quyền, quyền và lợi ích hợp pháp trên biển.",
+          "goi_y_khi_sai": "Hãy đọc lại mục 3b của Chủ đề chung 2.",
+          "nguon": {
+            "id": "S1",
+            "trang": "167"
+          }
+        },
+        {
+          "id": "C6",
+          "muc_do": 2,
+          "hoi": "Trên cơ sở Công ước 1982, Việt Nam đã xây dựng luật nào ban hành năm 2012?",
+          "lua_chon": [
+            "Luật Biển Việt Nam",
+            "Luật Biên giới quốc gia",
+            "Luật Đất đai",
+            "Luật Giáo dục"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Việt Nam đã xây dựng hệ thống pháp luật như Luật Biển Việt Nam năm 2012 và Luật Biên giới quốc gia năm 2003.",
+          "goi_y_khi_sai": "Luật Biên giới quốc gia là luật năm 2003.",
+          "nguon": {
+            "id": "S1",
+            "trang": "167"
+          }
+        },
+        {
+          "id": "C7",
+          "muc_do": 3,
+          "hoi": "Việt Nam tích cực tham gia xây dựng văn bản nào để ứng xử trên Biển Đông?",
+          "lua_chon": [
+            "Bộ Quy tắc ứng xử trên Biển Đông (COC)",
+            "Hiệp ước Pa-tơ-nốt",
+            "Luật Biển Việt Nam 2012",
+            "Công ước 1982"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Sách nêu Việt Nam tích cực tham gia xây dựng Bộ Quy tắc ứng xử trên Biển Đông (COC).",
+          "goi_y_khi_sai": "Hiệp ước Pa-tơ-nốt thuộc lịch sử thời Pháp thuộc, không phải văn bản này.",
+          "nguon": {
+            "id": "S1",
+            "trang": "167"
+          }
+        },
+        {
+          "id": "C8",
+          "muc_do": 3,
+          "hoi": "Theo sách, khó khăn lớn nhất hiện nay trong bảo vệ chủ quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông là gì?",
+          "lua_chon": [
+            "Sự chồng lấn giữa vùng biển đảo của nhiều quốc gia dẫn đến tranh chấp",
+            "Thiếu tài nguyên thiên nhiên",
+            "Không có luật về biển",
+            "Biển Đông quá nhỏ"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Khó khăn lớn nhất là tình trạng chồng lấn giữa vùng biển đảo của nhiều quốc gia dẫn đến tranh chấp, và cần giải quyết bằng các biện pháp hoà bình.",
+          "goi_y_khi_sai": "Hãy đọc lại phần Khó khăn ở mục 3b.",
+          "nguon": {
+            "id": "S1",
+            "trang": "167"
+          }
+        }
+      ]
+    }
+  },
+  "tang_2_kham_pha": {
+    "man_4_hanh_trinh_lich_su": {
+      "tieu_de": "Hải trình 4: Dòng thời gian xác lập chủ quyền",
+      "huong_dan": "Xếp mỗi thẻ vào đúng giai đoạn.",
+      "cac_giai_doan": [
+        {
+          "id": "G1",
+          "ten": "Thời tiền sử",
+          "trang": "167"
+        },
+        {
+          "id": "G2",
+          "ten": "Thế kỉ VII TCN – thế kỉ X",
+          "trang": "168"
+        },
+        {
+          "id": "G3",
+          "ten": "Thế kỉ X – thế kỉ XV",
+          "trang": "168"
+        },
+        {
+          "id": "G4",
+          "ten": "Thế kỉ XVI – thế kỉ XVIII (chúa Nguyễn, Tây Sơn)",
+          "trang": "169"
+        },
+        {
+          "id": "G5",
+          "ten": "Từ năm 1802 đến năm 1884 (triều Nguyễn)",
+          "trang": "170"
+        },
+        {
+          "id": "G6",
+          "ten": "Từ năm 1884 đến năm 1945",
+          "trang": "170"
+        },
+        {
+          "id": "G7",
+          "ten": "Từ năm 1945 đến nay",
+          "trang": "170"
+        }
+      ],
+      "the": [
+        {
+          "id": "T1",
+          "noi_dung": "Cư dân sống ở các hang động ven biển Hải Phòng, Quảng Ninh, Nghệ An, Hà Tĩnh, Quảng Bình có hoạt động đánh bắt hải sản và giao lưu kinh tế, văn hoá.",
+          "giai_doan": "G1",
+          "nguon": {
+            "id": "S1",
+            "trang": "167"
+          },
+          "giai_thich": "Đây là bằng chứng khảo cổ học về cư dân ven biển thời tiền sử."
+        },
+        {
+          "id": "T2",
+          "noi_dung": "Trống đồng, thạp đồng của văn hoá Đông Sơn có hoa văn hình thuyền.",
+          "giai_doan": "G2",
+          "nguon": {
+            "id": "S1",
+            "trang": "168"
+          },
+          "giai_thich": "Sách nêu đây là bằng chứng cho thấy cư dân sớm gắn bó với biển, trong thời kì ra đời các nhà nước đầu tiên."
+        },
+        {
+          "id": "T3",
+          "noi_dung": "Trong hơn một nghìn năm Bắc thuộc, người Việt vừa đấu tranh giành độc lập vừa duy trì, thực thi chủ quyền thông qua các hoạt động khai thác biển đảo.",
+          "giai_doan": "G2",
+          "nguon": {
+            "id": "S1",
+            "trang": "168"
+          },
+          "giai_thich": "Nội dung này thuộc giai đoạn từ thế kỉ VII TCN đến thế kỉ X trong sách."
+        },
+        {
+          "id": "T4",
+          "noi_dung": "Cảng biển Vân Đồn trở thành thương cảng quốc tế quan trọng, các vua Trần cử tướng lĩnh tin cậy trấn thủ.",
+          "giai_doan": "G3",
+          "nguon": {
+            "id": "S1",
+            "trang": "168"
+          },
+          "giai_thich": "Sách đặt nội dung này ở giai đoạn thế kỉ XI – XIV, thuộc giai đoạn thế kỉ X – XV."
+        },
+        {
+          "id": "T5",
+          "noi_dung": "Triều Lê sơ tiếp tục mở rộng khai phá vùng đất phía nam và giữ vững chủ quyền trên đất liền, vùng biển, các đảo lớn.",
+          "giai_doan": "G3",
+          "nguon": {
+            "id": "S1",
+            "trang": "168"
+          },
+          "giai_thich": "Sách nêu ở thế kỉ XV, thuộc giai đoạn thế kỉ X – XV."
+        },
+        {
+          "id": "T6",
+          "noi_dung": "Tháng 8 - 1702, người Anh đánh chiếm đảo Côn Lôn; chúa Nguyễn Phúc Chu tổ chức chiến đấu đánh đuổi và giành lại chủ quyền biển đảo.",
+          "giai_doan": "G4",
+          "nguon": {
+            "id": "S1",
+            "trang": "169"
+          },
+          "giai_thich": "Tư liệu 1 trong sách (theo Nguyễn Quang Ngọc (Chủ biên), Vùng đất Nam Bộ, Tập IV, 2019, tr. 144)."
+        },
+        {
+          "id": "T7",
+          "noi_dung": "Các chúa Nguyễn tổ chức các đội Hoàng Sa, Bắc Hải hằng năm ra quần đảo Hoàng Sa, quần đảo Trường Sa khai thác sản vật và quản lí biển đảo.",
+          "giai_doan": "G4",
+          "nguon": {
+            "id": "S1",
+            "trang": "169"
+          },
+          "giai_thich": "Sách nêu hoạt động này của các chúa Nguyễn."
+        },
+        {
+          "id": "T8",
+          "noi_dung": "Tờ sai năm 1786 của quan Thượng tướng công triều Tây Sơn cử cai Hội Đức Hầu đội Hoàng Sa dẫn bốn thuyền câu ra Hoàng Sa thu lượm sản vật mang về kinh đô nộp theo lệ.",
+          "giai_doan": "G4",
+          "nguon": {
+            "id": "S1",
+            "trang": "169"
+          },
+          "giai_thich": "Tư liệu 2 trong sách (theo Bộ Ngoại giao, Chủ quyền của Việt Nam đối với hai quần đảo Hoàng Sa và Trường Sa, 2013, tr. 8). Khi đưa vào game nên dùng đúng nguyên văn trong sách, có dẫn nguồn."
+        },
+        {
+          "id": "T9",
+          "noi_dung": "Các vua triều Nguyễn khảo sát, thăm dò, khai thác, đo đạc thuỷ trình, vẽ bản đồ và cắm cờ trên quần đảo Hoàng Sa để khẳng định chủ quyền.",
+          "giai_doan": "G5",
+          "nguon": {
+            "id": "S1",
+            "trang": "170"
+          },
+          "giai_thich": "Sách nêu hoạt động này trong giai đoạn từ năm 1802 đến năm 1884."
+        },
+        {
+          "id": "T10",
+          "noi_dung": "Một bản khắc mộc bản của triều Nguyễn khẳng định chủ quyền đối với quần đảo Trường Sa và quần đảo Hoàng Sa.",
+          "giai_doan": "G5",
+          "nguon": {
+            "id": "S1",
+            "trang": "170"
+          },
+          "giai_thich": "Hình 2.4 trong sách."
+        },
+        {
+          "id": "T11",
+          "noi_dung": "Sau khi kí Hiệp ước Pa-tơ-nốt với triều Nguyễn, Pháp đại diện quyền lợi trong quan hệ đối ngoại và việc bảo vệ chủ quyền, toàn vẹn lãnh thổ của Việt Nam, tiếp tục thực thi chủ quyền trên Biển Đông, quần đảo Hoàng Sa và quần đảo Trường Sa.",
+          "giai_doan": "G6",
+          "nguon": {
+            "id": "S1",
+            "trang": "170"
+          },
+          "giai_thich": "Sách nêu ở giai đoạn từ năm 1884 đến năm 1945."
+        },
+        {
+          "id": "T12",
+          "noi_dung": "Nhà nước Việt Nam qua các thời kì lịch sử tiếp tục đấu tranh kiên quyết để thực thi chủ quyền biển đảo, chủ quyền ở quần đảo Trường Sa và quần đảo Hoàng Sa.",
+          "giai_doan": "G7",
+          "nguon": {
+            "id": "S1",
+            "trang": "170"
+          },
+          "giai_thich": "Sách nêu ở giai đoạn từ năm 1945 đến nay."
+        }
+      ]
+    },
+    "man_5_giai_ma_tu_lieu": {
+      "tieu_de": "Hải trình 5: Giải mã tư liệu",
+      "tu_lieu": [
+        {
+          "id": "TL1",
+          "tieu_de": "Tư liệu 1: Sự kiện ở đảo Côn Lôn năm 1702",
+          "nguon": {
+            "id": "S1",
+            "trang": "169",
+            "trich_nguon_goc": "Theo Nguyễn Quang Ngọc (Chủ biên), Vùng đất Nam Bộ, Tập IV, NXB Chính trị quốc gia Sự thật, 2019, tr. 144"
+          },
+          "tom_tat": "Tháng 8 - 1702, người Anh đánh chiếm đảo Côn Lôn và xây dựng căn cứ lâu dài. Hơn một năm sau, chúa Nguyễn Phúc Chu tổ chức chiến đấu đánh đuổi quân xâm lược, giành lại chủ quyền biển đảo. Hà Tiên thuộc Đàng Trong, đội Hà Tiên được thành lập đặc trách khu vực vịnh Thái Lan.",
+          "ghi_chu_cho_nhom": "Khi hiển thị, dùng nguyên văn tư liệu trong sách trang 169 hoặc tóm tắt kèm dẫn nguồn.",
+          "cau_hoi": [
+            {
+              "id": "TL1a",
+              "hoi": "Sự kiện nào xảy ra ở đảo Côn Lôn vào tháng 8 - 1702?",
+              "lua_chon": [
+                "Người Anh đánh chiếm đảo và xây dựng căn cứ lâu dài",
+                "Chúa Nguyễn xây dựng cảng thương mại",
+                "Triều Tây Sơn cử đội Hoàng Sa ra đảo",
+                "Pháp kí hiệp ước với triều Nguyễn"
+              ],
+              "dap_an": 0
+            },
+            {
+              "id": "TL1b",
+              "hoi": "Chúa nào đã tổ chức đánh đuổi quân xâm lược Anh khỏi Côn Lôn?",
+              "lua_chon": [
+                "Nguyễn Phúc Chu",
+                "Nguyễn Huệ",
+                "Gia Long",
+                "Trần Hưng Đạo"
+              ],
+              "dap_an": 0
+            },
+            {
+              "id": "TL1c",
+              "hoi": "Tư liệu này cho thấy điều gì về thái độ của chính quyền đương thời đối với biển đảo?",
+              "lua_chon": [
+                "Sẵn sàng chiến đấu để giành lại chủ quyền biển đảo",
+                "Không quan tâm đến biển đảo",
+                "Giao việc bảo vệ biển đảo cho nước ngoài",
+                "Chỉ khai thác mà không bảo vệ"
+              ],
+              "dap_an": 0
+            }
+          ]
+        },
+        {
+          "id": "TL2",
+          "tieu_de": "Tư liệu 2: Tờ sai năm 1786 triều Tây Sơn",
+          "nguon": {
+            "id": "S1",
+            "trang": "169",
+            "trich_nguon_goc": "Theo Bộ Ngoại giao, Chủ quyền của Việt Nam đối với hai quần đảo Hoàng Sa và Trường Sa, NXB Tri thức, 2013, tr. 8"
+          },
+          "tom_tat": "Tờ sai của quan Thượng tướng công triều Tây Sơn năm 1786 cử cai Hội Đức Hầu đội Hoàng Sa dẫn bốn chiếc thuyền câu ra Hoàng Sa và các cù lao trên biển để thu lượm đồ vàng bạc, đồ đồng, vũ khí, đồi mồi, cá quý, mang về kinh đô nộp theo lệ.",
+          "ghi_chu_cho_nhom": "Khi hiển thị, dùng nguyên văn tư liệu trong sách trang 169 hoặc tóm tắt kèm dẫn nguồn.",
+          "cau_hoi": [
+            {
+              "id": "TL2a",
+              "hoi": "Tờ sai năm 1786 thuộc triều đại nào?",
+              "lua_chon": [
+                "Triều Tây Sơn",
+                "Triều Lý",
+                "Triều Trần",
+                "Thời Pháp thuộc"
+              ],
+              "dap_an": 0
+            },
+            {
+              "id": "TL2b",
+              "hoi": "Đội nào được nhắc đến trong tư liệu đi ra Hoàng Sa?",
+              "lua_chon": [
+                "Đội Hoàng Sa",
+                "Đội Hà Tiên",
+                "Đội Cồn Cỏ",
+                "Đội Phú Quý"
+              ],
+              "dap_an": 0
+            },
+            {
+              "id": "TL2c",
+              "hoi": "Nhiệm vụ của đội trong tư liệu là gì?",
+              "lua_chon": [
+                "Thu lượm sản vật trên biển rồi mang về kinh đô nộp theo lệ",
+                "Xây thành trì trên đảo",
+                "Buôn bán với thương nhân nước ngoài",
+                "Đo đạc vẽ bản đồ"
+              ],
+              "dap_an": 0
+            },
+            {
+              "id": "TL2d",
+              "hoi": "Tư liệu này giúp chứng minh điều gì theo sách giáo khoa?",
+              "lua_chon": [
+                "Triều Tây Sơn tiếp tục duy trì, tổ chức khai thác quần đảo Hoàng Sa và thực hiện chủ quyền",
+                "Triều Tây Sơn chưa từng quan tâm đến Hoàng Sa",
+                "Hoàng Sa chỉ có người nước ngoài khai thác",
+                "Tư liệu không có giá trị lịch sử"
+              ],
+              "dap_an": 0
+            }
+          ]
+        },
+        {
+          "id": "TL3",
+          "tieu_de": "Hình 2.4: Mộc bản triều Nguyễn",
+          "nguon": {
+            "id": "S1",
+            "trang": "170",
+            "trich_nguon_goc": "Hình 2.4, sách giáo khoa Lịch sử và Địa lí 8"
+          },
+          "tom_tat": "Một bản khắc mộc bản của triều Nguyễn khẳng định chủ quyền đối với quần đảo Trường Sa và quần đảo Hoàng Sa.",
+          "ghi_chu_cho_nhom": "Nếu dùng ảnh, lấy từ sách giáo khoa và ghi nguồn; không tự tạo ảnh bằng AI.",
+          "cau_hoi": [
+            {
+              "id": "TL3a",
+              "hoi": "Hình 2.4 trong sách là loại tư liệu nào?",
+              "lua_chon": [
+                "Hiện vật: bản khắc mộc bản của triều Nguyễn",
+                "Ảnh vệ tinh hiện đại",
+                "Bản đồ do nước ngoài vẽ",
+                "Bài hát dân gian"
+              ],
+              "dap_an": 0
+            },
+            {
+              "id": "TL3b",
+              "hoi": "Mộc bản này khẳng định điều gì?",
+              "lua_chon": [
+                "Chủ quyền của Việt Nam đối với quần đảo Trường Sa và quần đảo Hoàng Sa",
+                "Việc buôn bán gạo",
+                "Việc xây dựng cảng Vân Đồn",
+                "Lịch sử thời tiền sử"
+              ],
+              "dap_an": 0
+            }
+          ]
+        }
+      ]
+    },
+    "man_6_cac_vung_bien": {
+      "tieu_de": "Hải trình 6: Kéo thả các vùng biển",
+      "huong_dan": "Kéo tên vùng biển vào đúng vị trí trên sơ đồ mặt cắt, rồi làm bài quy đổi hải lí.",
+      "cac_vung": [
+        {
+          "id": "V1",
+          "ten": "Nội thủy",
+          "mo_ta": "Vùng nước tiếp giáp với bờ biển, ở phía trong đường cơ sở; là bộ phận lãnh thổ của Việt Nam.",
+          "khoang_cach_hai_li": null,
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "V2",
+          "ten": "Lãnh hải",
+          "mo_ta": "Rộng 12 hải lí tính từ đường cơ sở ra phía biển; ranh giới ngoài là biên giới quốc gia trên biển.",
+          "khoang_cach_hai_li": 12,
+          "tinh_tu": "đường cơ sở",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "V3",
+          "ten": "Vùng tiếp giáp lãnh hải",
+          "mo_ta": "Tiếp liền và nằm ngoài lãnh hải, rộng 12 hải lí tính từ ranh giới ngoài của lãnh hải.",
+          "khoang_cach_hai_li": 12,
+          "tinh_tu": "ranh giới ngoài của lãnh hải",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "V4",
+          "ten": "Vùng đặc quyền kinh tế",
+          "mo_ta": "Tiếp liền và nằm ngoài lãnh hải; hợp với lãnh hải thành vùng biển rộng 200 hải lí tính từ đường cơ sở.",
+          "khoang_cach_hai_li": 200,
+          "tinh_tu": "đường cơ sở (tính cả lãnh hải)",
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        },
+        {
+          "id": "V5",
+          "ten": "Thềm lục địa",
+          "mo_ta": "Đáy biển và lòng đất dưới đáy biển, tiếp liền và nằm ngoài lãnh hải, kéo dài tự nhiên đến mép ngoài của rìa lục địa; nếu chưa đến 200 hải lí thì kéo dài đến 200 hải lí tính từ đường cơ sở.",
+          "khoang_cach_hai_li": null,
+          "nguon": {
+            "id": "S1",
+            "trang": "149"
+          }
+        }
+      ],
+      "quy_doi": {
+        "don_vi": "1 hải lí = 1 852 m",
+        "nguon": {
+          "id": "S1",
+          "trang": "147"
+        },
+        "bai_tap_quy_doi": [
+          {
+            "hoi": "12 hải lí bằng bao nhiêu km?",
+            "dap_an_km": 22.224,
+            "cach_tinh": "12 × 1 852 m = 22 224 m = 22,224 km"
+          },
+          {
+            "hoi": "24 hải lí (lãnh hải cộng vùng tiếp giáp lãnh hải, tính từ đường cơ sở) bằng bao nhiêu km?",
+            "dap_an_km": 44.448,
+            "cach_tinh": "24 × 1 852 m = 44 448 m = 44,448 km"
+          },
+          {
+            "hoi": "200 hải lí bằng bao nhiêu km?",
+            "dap_an_km": 370.4,
+            "cach_tinh": "200 × 1 852 m = 370 400 m = 370,4 km"
+          }
+        ],
+        "ghi_chu": "Các phép tính do nhóm tự tính từ số liệu 1 hải lí = 1 852 m ở trang 147, không có sẵn trong sách; nên kiểm tra lại bằng máy tính."
+      },
+      "ghi_chu_ve_so_do": "Vẽ sơ đồ mặt cắt bằng SVG theo mô tả ở trang 147 (Hình 11.2): đất liền, đường cơ sở, nội thủy, lãnh hải 12 hải lí, vùng tiếp giáp lãnh hải 12 hải lí, vùng đặc quyền kinh tế 200 hải lí, thềm lục địa. Đây là sơ đồ mặt cắt, không phải bản đồ lãnh thổ."
+    }
+  },
+  "loi_sai_thuong_gap": {
+    "nham_cach_tinh_khoang_cach": "Lãnh hải rộng 12 hải lí tính từ đường cơ sở; vùng tiếp giáp lãnh hải rộng 12 hải lí tính từ ranh giới ngoài của lãnh hải; vùng đặc quyền kinh tế cùng lãnh hải rộng 200 hải lí tính từ đường cơ sở (trang 149).",
+    "nham_giai_doan": "Hãy xem lại các mốc thời gian trong mục Quá trình xác lập chủ quyền biển đảo trong lịch sử Việt Nam (trang 167–170).",
+    "nham_loai_tu_lieu": "Tờ sai là văn bản hành chính; mộc bản và tượng đài là hiện vật, di tích; hãy xem nguồn trích dẫn dưới mỗi tư liệu (trang 169–170).",
+    "nham_phap_li": "Công ước Liên hợp quốc về Luật Biển 1982 là cơ sở pháp lí quốc tế; Luật Biển Việt Nam 2012 và Luật Biên giới quốc gia 2003 là luật của Việt Nam (trang 167)."
+  },
+  "chua_co_trong_file_nay": [
+    "Bài 11 mục đặc điểm tự nhiên vùng biển đảo (trang 150–153) và Bài 12 (trang 154–156) chưa được đọc nên chưa có trong file.",
+    "Bảng tổng kết ở hoạt động Luyện tập trang 170 (cột Biểu hiện/Bằng chứng và Ý nghĩa) do sách để học sinh tự điền, nhóm tự soạn nếu cần và phải ghi rõ."
+  ]
+}

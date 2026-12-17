@@ -152,6 +152,24 @@ h1,h2{line-height:1.32}h1{font-size:clamp(21px,4vw,29px)}h2{font-size:clamp(18px
 @media(prefers-reduced-motion:reduce){.captain-art,.voyage-banner .sea-wave-back,.voyage-banner .sea-wave-front,.voyage-banner .sea-creature{animation:none!important}}
 
 .home-heading .captain-art{display:block}
+
+/* Six original animated sea monsters and boss health feedback */
+.boss-hud{margin:0 0 10px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--pri) 26%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--pri) 8%,var(--card));box-shadow:0 3px 9px #0b4f9412}
+.boss-hud-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-size:13px}.boss-hud-line b{color:var(--ink);letter-spacing:.02em}.boss-hud-line span{color:var(--bad);font-weight:900;font-variant-numeric:tabular-nums}
+.boss-meter{height:14px;overflow:hidden;border:2px solid color-mix(in srgb,var(--bad) 65%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--bad) 14%,var(--card));box-shadow:inset 0 1px 3px #0002}
+.boss-meter i{display:block;width:100%;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff667d,#ffad45);box-shadow:0 0 10px #ff667d88;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.boss-monster{transform-box:fill-box;transform-origin:center;animation:bossFloat 2.5s ease-in-out infinite}.boss-m1{animation:bossSway 2.1s ease-in-out infinite}.boss-m2{animation:bossFloat 3.1s ease-in-out infinite}.boss-m3{animation:bossSway 2.7s ease-in-out infinite reverse}.boss-m4{animation:bossFloat 2.2s ease-in-out infinite reverse}.boss-m5{animation:bossFloat 1.9s ease-in-out infinite}
+@keyframes bossFloat{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes bossSway{50%{transform:translateX(6px) rotate(-3deg)}}
+.boss-scene #bossArt{transform-box:fill-box;transform-origin:center}.boss-scene .boss-impact{opacity:0;transform-box:fill-box;transform-origin:center}
+.boss-scene.fx-hit #bossArt{animation:bossStruck .48s ease-out}.boss-scene.fx-attack #bossArt{animation:bossLunge .44s ease-in-out}
+.boss-scene.fx-hit .boss-impact{animation:impactPop .5s ease-out}.boss-scene.fx-attack .boss-impact{animation:impactWarn .44s ease-out}
+@keyframes bossStruck{0%{transform:scale(1)}28%{transform:scale(.78,1.16) rotate(-7deg);filter:brightness(1.7)}58%{transform:scale(1.12,.88) rotate(5deg)}100%{transform:scale(1);filter:none}}
+@keyframes bossLunge{0%{transform:translateX(0)}40%{transform:translateX(-20px) scale(1.08)}75%{transform:translateX(5px) scale(.96)}100%{transform:translateX(0)}}
+@keyframes impactPop{0%{opacity:0;transform:scale(.15) rotate(-25deg)}35%{opacity:1;transform:scale(1.2) rotate(12deg)}100%{opacity:0;transform:scale(.7) rotate(35deg)}}
+@keyframes impactWarn{0%{opacity:0;transform:scale(.2)}30%{opacity:.9;transform:scale(1.1)}100%{opacity:0;transform:scale(.4)}}
+@media(max-width:560px){.boss-hud{padding:8px 10px}.boss-hud-line{font-size:12px}.boss-meter{height:12px}}
+@media(prefers-reduced-motion:reduce){.boss-monster,.boss-scene.fx-hit #bossArt,.boss-scene.fx-attack #bossArt,.boss-scene .boss-impact,.boss-meter i{animation:none!important;transition:none!important}}
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -367,17 +385,39 @@ function storyIntro(){
   hud();app.innerHTML=`${voyageBanner()}<div class="c story-hero"><div><p class="story-note">${esc(DATA.cot_truyen.ghi_chu||'')}</p><p class="m">LỜI MỞ ĐẦU · HẢI TRÌNH TRI THỨC</p><h1>${esc(DATA.meta.ten_game)}</h1><p>${esc(DATA.cot_truyen.mo_dau||'')}</p><button class="b" onclick="beginVoyage()">Bắt đầu hải trình</button><button class="b o" style="display:inline-block;width:auto" onclick="beginVoyage()">Bỏ qua cốt truyện</button></div>${captainSvg()}</div>`;
 }
 function captainSvg(){return `<svg class="captain-art" viewBox="0 0 180 180" role="img" aria-label="Thủy thủ dẫn chuyện trong trò chơi"><circle cx="90" cy="90" r="79" fill="#a8e8f2"/><circle cx="132" cy="43" r="15" fill="#ffcf58"/><path d="M24 139q21-18 43 0t44 0 45 0v25H24Z" fill="#39b6ce"/><path d="M57 145q4-31 33-34 30 3 34 34l-13 19H69Z" fill="#087ea4" stroke="#17324d" stroke-width="4"/><path d="M78 107h25v24H78Z" fill="#f4b28d"/><path d="M55 78q0-39 36-42 37 3 37 42v24q-9 25-37 28-28-3-36-28Z" fill="#ffd0ad" stroke="#17324d" stroke-width="4"/><path d="M56 81q-3-37 27-49 22-10 42 7l10 34-20-16-18 3-15-7-12 20-14 15Z" fill="#17324d"/><path d="M49 53q10-30 42-31 31 0 42 28l-13 12H61Z" fill="#0a6687" stroke="#17324d" stroke-width="4"/><path d="M43 61q47-15 99 0l-5 13q-45-11-90 1Z" fill="#ffb703" stroke="#17324d" stroke-width="4"/><path d="M84 39q8-9 17 0" fill="none" stroke="#fff4c2" stroke-width="4" stroke-linecap="round"/><ellipse cx="76" cy="88" rx="5" ry="8" fill="#17324d"/><ellipse cx="108" cy="88" rx="5" ry="8" fill="#17324d"/><circle cx="77" cy="85" r="1.7" fill="#fff"/><circle cx="109" cy="85" r="1.7" fill="#fff"/><path d="M82 108q10 7 20 0" fill="none" stroke="#a94f4d" stroke-width="3" stroke-linecap="round"/><path d="m66 126 24 18 24-18-4 23-20 15-20-15Z" fill="#ffb703" stroke="#17324d" stroke-width="3"/><path d="M90 143v22" stroke="#fff4c2" stroke-width="4"/></svg>`}
-function adventureSeaSvg(){return `<svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cảnh phiêu lưu giả tưởng trên biển, không phải bản đồ lãnh thổ" focusable="false">
-<defs><linearGradient id="adv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1683bd"/><stop offset=".62" stop-color="#a7e8f7"/><stop offset="1" stop-color="#f4d994"/></linearGradient><linearGradient id="adv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31b4d1"/><stop offset="1" stop-color="#07547b"/></linearGradient><radialGradient id="adv-creature" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#b184eb"/><stop offset="1" stop-color="#5a2f8f"/></radialGradient></defs>
-<rect width="900" height="260" fill="url(#adv-sky)"/><circle cx="750" cy="62" r="38" fill="#ffe08a" opacity=".95"/><circle cx="750" cy="62" r="58" fill="#fff2bd" opacity=".22"/>
-<g fill="#fff" opacity=".76"><ellipse cx="130" cy="63" rx="48" ry="15"/><ellipse cx="158" cy="55" rx="30" ry="18"/><ellipse cx="182" cy="64" rx="42" ry="13"/><ellipse cx="505" cy="76" rx="42" ry="13"/><ellipse cx="530" cy="67" rx="28" ry="17"/><ellipse cx="553" cy="76" rx="40" ry="12"/></g>
-<path d="M0 154q45-14 90 0t90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0V260H0Z" fill="url(#adv-sea)"/>
-<g class="sea-wave-back" fill="none" stroke="#b9f4ff" stroke-width="5" opacity=".72"><path d="M-30 177q35-18 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0"/></g>
-<g transform="translate(345 82)"><path d="M-74 95h152l-20 27h-112z" fill="#68452d" stroke="#352719" stroke-width="4"/><path d="M2 7v89" stroke="#50331e" stroke-width="7"/><path d="M-1 17-1 84-64 84Q-60 37-1 17Z" fill="#fff8e9" stroke="#087ea4" stroke-width="3"/><path d="M8 26 8 84 59 84Q55 45 8 26Z" fill="#ffc857" stroke="#bd7d21" stroke-width="3"/><path d="M3 7l35 11L3 29Z" fill="#e87557"/><circle cx="-33" cy="103" r="4" fill="#ffe08a"/><circle cx="0" cy="103" r="4" fill="#ffe08a"/><circle cx="34" cy="103" r="4" fill="#ffe08a"/></g>
-<g transform="translate(660 178)" aria-hidden="true"><g class="sea-creature"><path d="M-70 12C-89-23-63-58-20-63 19-68 54-42 56-8 58 22 31 41 0 39-30 37-50 30-70 12Z" fill="url(#adv-creature)" stroke="#3b1a70" stroke-width="4"/><path d="M-47 13q-14 36-37 35m53-24q-3 36-23 47m41-46q12 34 1 51m16-56q28 24 29 45m10-55q35 8 49 30" fill="none" stroke="#5a2f8f" stroke-width="15" stroke-linecap="round"/><circle cx="-24" cy="-10" r="11" fill="#ffe066"/><circle cx="18" cy="-10" r="11" fill="#ffe066"/><ellipse cx="-24" cy="-9" rx="3" ry="7" fill="#15213a"/><ellipse cx="18" cy="-9" rx="3" ry="7" fill="#15213a"/><path d="M-14 14q14 10 29 0" fill="none" stroke="#3b1a70" stroke-width="4" stroke-linecap="round"/></g></g>
-<g class="sea-wave-front" fill="none" stroke="#e2fbff" stroke-width="4" opacity=".88"><path d="M-50 218q30-15 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/></g></svg>`}
+function bossCreatureSvg(stage){
+  const art=[
+    '<path d="M-55 8C-82-34-45-70 0-66 42-62 64-27 52 12 42 44-31 49-55 8Z" fill="#a16bd8" stroke="#482578" stroke-width="5"/><path d="M-43 18q-20 29-42 20m55-5q-4 37-28 48m47-46q13 30 1 49m18-51q29 20 28 44m10-57q34 6 47 28" fill="none" stroke="#7041aa" stroke-width="15" stroke-linecap="round"/><circle cx="-22" cy="-15" r="11" fill="#ffe066"/><circle cx="19" cy="-15" r="11" fill="#ffe066"/><circle cx="-22" cy="-15" r="3" fill="#182638"/><circle cx="19" cy="-15" r="3" fill="#182638"/>',
+    '<path d="M-50-4q-4-44 50-47 53 3 50 47-4 38-50 40-46-2-50-40Z" fill="#fa7956" stroke="#963922" stroke-width="5"/><path d="M-41-24q-42-37-47-4 2 23 30 25m99-21q42-37 47-4-2 23-30 25M-43 21l-27 25m44-17-15 29m77-37 27 25m-44-17 15 29" fill="none" stroke="#d95038" stroke-width="12" stroke-linecap="round"/><circle cx="-20" cy="-16" r="9" fill="#fff1a8"/><circle cx="20" cy="-16" r="9" fill="#fff1a8"/><circle cx="-20" cy="-16" r="3" fill="#182638"/><circle cx="20" cy="-16" r="3" fill="#182638"/>',
+    '<path d="M-62 7q2-61 62-64 61 3 63 64-27 32-63 30-36 2-62-30Z" fill="#ef77c2" stroke="#963c91" stroke-width="5"/><path d="M-45 27q-8 41-21 51m-1-56q-23 32-16 51m43-43q-3 37 7 51m40-55q8 41 21 51m1-56q23 32 16 51m-43-43q3 37-7 51" fill="none" stroke="#c84ca9" stroke-width="9" stroke-linecap="round"/><circle cx="-21" cy="-12" r="9" fill="#fff4a3"/><circle cx="21" cy="-12" r="9" fill="#fff4a3"/><circle cx="-21" cy="-12" r="3" fill="#182638"/><circle cx="21" cy="-12" r="3" fill="#182638"/>',
+    '<path d="M-72 16q-21-40 14-62 36-25 74 1 30 21 9 48-21 26-51 28-25 3-46-15Z" fill="#56c6a9" stroke="#176c66" stroke-width="5"/><path d="M-48-33l-21-26 36 12m69 5 25-23-7 40m-93 40q-29 17-15 40l27-26m43-12q29 17 15 40l-27-26" fill="#38a98e" stroke="#176c66" stroke-width="5"/><path d="M-42-3q27-25 57-5 15 10 31 0" fill="none" stroke="#d4ffb4" stroke-width="7" stroke-linecap="round"/><circle cx="-30" cy="-23" r="8" fill="#fff4a3"/><circle cx="-29" cy="-23" r="3" fill="#182638"/>',
+    '<path d="M-70 4q-8-48 30-60 26-9 43 11 28-21 50-1 29 24 16 57-18 34-64 32-51 5-75-39Z" fill="#36a9c5" stroke="#155477" stroke-width="5"/><path d="M-44 24q-19 37-4 55l22-34m27-14q-4 42 17 50l10-46m23-29q35 19 37 44l-28-9" fill="#2388aa" stroke="#155477" stroke-width="5"/><path d="M-5-50l7-23 14 25m10 4 17-17-5 28" fill="#ffc857" stroke="#155477" stroke-width="4"/><circle cx="-24" cy="-18" r="9" fill="#fff1a8"/><circle cx="17" cy="-18" r="9" fill="#fff1a8"/><circle cx="-24" cy="-18" r="3" fill="#182638"/><circle cx="17" cy="-18" r="3" fill="#182638"/>',
+    '<path d="M-58 4C-87-35-48-72-5-66 34-61 64-33 52 10 42 44-33 51-58 4Z" fill="#3568c5" stroke="#173b82" stroke-width="5"/><path d="M-47 17q-29 20-30 45m46-38q-14 29-8 49m27-47q1 33 19 48m8-54q29 12 38 39m8-53q36 2 51 25" fill="none" stroke="#244da4" stroke-width="15" stroke-linecap="round"/><path d="M-32-46l-17-24 35 11m34 2 23-24-3 39" fill="#ffc857" stroke="#173b82" stroke-width="5"/><circle cx="-22" cy="-15" r="10" fill="#fff1a8"/><circle cx="18" cy="-15" r="10" fill="#fff1a8"/><circle cx="-22" cy="-15" r="3" fill="#182638"/><circle cx="18" cy="-15" r="3" fill="#182638"/>'
+  ];
+  const k=Math.max(0,Math.min(5,Number(stage)||0));
+  return '<g id="bossArt" class="boss-monster boss-m'+k+'" aria-hidden="true">'+art[k]+'</g>';
+}
+function adventureSeaSvg(){
+  const stage=S&&Number.isInteger(S.m)?S.m:0,fx=S&&S.bossFx?' fx-'+S.bossFx:'';
+  return '<svg id="bossScene" class="boss-scene'+fx+'" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cảnh giao chiến giả tưởng với thủy quái chặng '+(stage+1)+' trên biển, không phải bản đồ lãnh thổ" focusable="false">'+
+  '<defs><linearGradient id="adv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1683bd"/><stop offset=".62" stop-color="#a7e8f7"/><stop offset="1" stop-color="#f4d994"/></linearGradient><linearGradient id="adv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31b4d1"/><stop offset="1" stop-color="#07547b"/></linearGradient></defs>'+
+  '<rect width="900" height="260" fill="url(#adv-sky)"/><circle cx="750" cy="62" r="38" fill="#ffe08a" opacity=".95"/><circle cx="750" cy="62" r="58" fill="#fff2bd" opacity=".22"/>'+
+  '<g fill="#fff" opacity=".76"><ellipse cx="130" cy="63" rx="48" ry="15"/><ellipse cx="158" cy="55" rx="30" ry="18"/><ellipse cx="182" cy="64" rx="42" ry="13"/><ellipse cx="505" cy="76" rx="42" ry="13"/><ellipse cx="530" cy="67" rx="28" ry="17"/><ellipse cx="553" cy="76" rx="40" ry="12"/></g>'+
+  '<path d="M0 154q45-14 90 0t90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0V260H0Z" fill="url(#adv-sea)"/>'+
+  '<g class="sea-wave-back" fill="none" stroke="#b9f4ff" stroke-width="5" opacity=".72"><path d="M-30 177q35-18 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0"/></g>'+
+  '<g transform="translate(345 82)"><path d="M-74 95h152l-20 27h-112z" fill="#68452d" stroke="#352719" stroke-width="4"/><path d="M2 7v89" stroke="#50331e" stroke-width="7"/><path d="M-1 17-1 84-64 84Q-60 37-1 17Z" fill="#fff8e9" stroke="#087ea4" stroke-width="3"/><path d="M8 26 8 84 59 84Q55 45 8 26Z" fill="#ffc857" stroke="#bd7d21" stroke-width="3"/><path d="M3 7l35 11L3 29Z" fill="#e87557"/><circle cx="-33" cy="103" r="4" fill="#ffe08a"/><circle cx="0" cy="103" r="4" fill="#ffe08a"/><circle cx="34" cy="103" r="4" fill="#ffe08a"/></g>'+
+  '<g transform="translate(660 178)">'+bossCreatureSvg(stage)+'</g>'+
+  '<g class="boss-impact" transform="translate(660 160)" aria-hidden="true"><path d="M0-42 9-13 38-20 17 2 40 20 10 15 0 44-10 15-40 20-17 2-38-20-9-13Z" fill="#ffe066" stroke="#fff" stroke-width="4"/></g>'+
+  '<g class="sea-wave-front" fill="none" stroke="#e2fbff" stroke-width="4" opacity=".88"><path d="M-50 218q30-15 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/></g></svg>';
+}
+
 function voyageBanner(){const name=CH[S&&S.m]&&CH[S.m].ten||DATA.meta.ten_game;return `<div class="voyage-banner">${adventureSeaSvg()}<div class="voyage-banner-copy"><span>HẢI TRÌNH TRI THỨC</span><strong>${esc(name)}</strong></div></div>`}
-function guideBubble(){return `<div class="guide-bubble"><span class="guide-face">${captainSvg()}</span><div class="guide-say"><b>Thuyền trưởng đồng hành</b>Cùng đọc kĩ thử thách trên hải trình nhé!</div></div>`}
+function bossHud(){
+  const hp=Math.max(0,Math.min(100,Math.round(S&&S.bossHP?S.bossHP[S.m]:100)));
+  return '<div class="boss-hud"><div class="boss-hud-line"><b>⚔️ BOSS · Thủy quái chặng '+(S.m+1)+'</b><span id="bossHpText">'+hp+'%</span></div><div id="bossHpTrack" class="boss-meter" role="progressbar" aria-label="Máu thủy quái" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+hp+'"><i id="bossHp" style="width:'+hp+'%"></i></div></div>';
+}
+function guideBubble(){return bossHud()+'<div class="guide-bubble"><span class="guide-face">'+captainSvg()+'</span><div class="guide-say"><b>Thuyền trưởng đồng hành</b>Cùng đọc kĩ thử thách trên hải trình nhé!</div></div>'}
+
 function beginVoyage(){S.started=true;intro()}
 
 function go(i){if(!(UNL||CTL.free)||i<0||i>5)return;S.m=i;S.tokm=0;intro()}
@@ -411,7 +451,7 @@ function hud(){
 
 function init(){
   UNL=false;
-  S={m:0,q:0,ok:0,sc:0,st:0,wr:0,d:0,cur:null,tokm:0,ms:Array(6).fill(0),res:[],badges:Array(6).fill(false),er:{},qerr:{},goal:{},review:[],used:{},m4:{},m6:{},started:false};
+  S={m:0,q:0,ok:0,sc:0,st:0,wr:0,d:0,cur:null,tokm:0,ms:Array(6).fill(0),res:[],badges:Array(6).fill(false),bossHP:Array(6).fill(100),bossFx:'',er:{},qerr:{},goal:{},review:[],used:{},m4:{},m6:{},started:false};
   home();
 }
 function home(){
@@ -442,7 +482,7 @@ async function enter(){
 }
 
 function intro(){
-  S.sc-=S.ms[S.m];S.ms[S.m]=0;S.q=0;S.ok=0;S.tokm=0;S.used[S.m]={};
+  S.sc-=S.ms[S.m];S.ms[S.m]=0;S.q=0;S.bossHP[S.m]=100;S.bossFx='';S.ok=0;S.tokm=0;S.used[S.m]={};
   if(S.m===3)S.m4={cards:shuf(SCREENS[3].data.the),placed:{}};
   if(S.m===4){
     const list=[];
@@ -491,6 +531,7 @@ function commonMistake(m){
 function nextQ(){
   if(S.q>=NQ[S.m])return sum();
   S.q++;
+  S.bossFx='';
   const m=S.m;
   if(m<3){
     if(!S.used[m])S.used[m]={};
@@ -564,9 +605,10 @@ function recordScore(ok,att){
     const pt=Math.max(3,10-2*att)+(first&&S.st>=2?5:0);
     S.sc+=pt;S.ms[S.m]+=pt;
   }
+  S.bossHP[S.m]=Math.max(0,Math.round(100*(1-S.q/(NQ[S.m]||1))));refreshBossHud();
   if(first){S.ok++;S.tokm++;S.st++;S.wr=0}else{S.st=0;S.wr++}
   let note=ok?storyFeedback('dung'):'';
-  if(ok){playTone('good');animateShip()}
+  if(ok){playTone('good');animateShip();S.bossFx='hit';bossAnimate('hit')}
   if(S.st>=3&&S.d<2){S.d++;S.st=0;note+=' ⬆️ Bạn làm tốt liên tiếp, độ khó tăng lên.'}
   if(S.wr>=2&&S.d>0){S.d--;S.wr=0;note+=' ⬇️ Độ khó giảm và có thêm gợi ý để bạn luyện lại.'}
   return note;
@@ -577,7 +619,10 @@ function recordError(){
   const c=S.cur;if(c){c.badLine=storyFeedback('sai');playTone('bad');const meta=c.type==='mcq'?c.q:c.type==='m4'?c.card:c.type==='m5'?c.item.q:c.type==='m6zone'?c.target:c.conv;const id=meta.id||(c.type==='m6conv'?'QD'+(c.cIdx+1):'');if(id)S.qerr[id]=(S.qerr[id]||0)+1;if(c.att===0&&!c.reviewSaved){c.reviewSaved=true;S.review.push(reviewData(c,meta,id))}}
   const card=app.firstElementChild;
   if(card){card.classList.remove('sh');void card.offsetWidth;card.classList.add('sh')}
+  S.bossFx='attack';bossAnimate('attack');
 }
+function refreshBossHud(){const hp=Math.max(0,Math.min(100,Math.round(S.bossHP[S.m]||0))),bar=$('#bossHp'),track=$('#bossHpTrack'),label=$('#bossHpText');if(bar)bar.style.width=hp+'%';if(track)track.setAttribute('aria-valuenow',String(hp));if(label)label.textContent=hp+'%';}
+function bossAnimate(kind){const scene=$('#bossScene');if(!scene)return;scene.classList.remove('fx-hit','fx-attack');void scene.getBoundingClientRect();scene.classList.add('fx-'+kind);window.setTimeout(()=>{if(scene.isConnected)scene.classList.remove('fx-'+kind)},620);}
 function animateShip(){const ship=$('#routeShip');if(!ship)return;ship.classList.remove('sailing');void ship.getBoundingClientRect();ship.classList.add('sailing')}
 function reviewData(c,meta,id){
   let prompt='',answer='',options=[],explain='',source='';

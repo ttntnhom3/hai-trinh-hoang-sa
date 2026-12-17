@@ -6,9 +6,9 @@
 <link rel="icon" href="data:,">
 <title>Hải trình và tư liệu lịch sử Hoàng Sa, Trường Sa – Trang giáo viên</title>
 <style>
-:root{--bg:#f2f7fc;--card:#fff;--ink:#102a43;--mut:#486581;--pri:#1C7ED6;--acc:#F2A541;--ok:#2b8a3e;--bad:#c92a2a;--line:#d9e2ec}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b2a;--card:#15263a;--ink:#e6f1ff;--mut:#9fb3c8;--pri:#4DABF7;--acc:#F2A541;--ok:#51cf66;--bad:#ff8787;--line:#243b53}}
-:root[data-theme="dark"]{--bg:#0d1b2a;--card:#15263a;--ink:#e6f1ff;--mut:#9fb3c8;--pri:#4DABF7;--acc:#F2A541;--ok:#51cf66;--bad:#ff8787;--line:#243b53}
+:root{--bg:#edf8ff;--card:#fffdf4;--ink:#17324d;--mut:#526b82;--pri:#087ea4;--acc:#ffb703;--ok:#2b8a3e;--bad:#c92a2a;--line:#c3ddeb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071c2b;--card:#102a3c;--ink:#e9f7ff;--mut:#adc4d4;--pri:#39c3df;--acc:#ffc857;--ok:#51cf66;--bad:#ff8787;--line:#315065}}
+:root[data-theme="dark"]{--bg:#071c2b;--card:#102a3c;--ink:#e9f7ff;--mut:#adc4d4;--pri:#39c3df;--acc:#ffc857;--ok:#51cf66;--bad:#ff8787;--line:#315065}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
 .w{max-width:960px;margin:0 auto;padding:16px}
 .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(16,42,67,.06)}
@@ -24,6 +24,23 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 .m{color:var(--mut);font-size:14px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .r{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0}
 .star{color:var(--acc);font-weight:700}
+body{background:radial-gradient(circle at 92% 4%,rgba(255,183,3,.18),transparent 19rem),linear-gradient(180deg,#d5f4ff 0,#edf8ff 260px,var(--bg) 560px) fixed;color:var(--ink);font-family:system-ui,"Trebuchet MS","Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:radial-gradient(circle at 92% 4%,rgba(255,200,87,.12),transparent 19rem),linear-gradient(180deg,#0b3850 0,#0b2638 300px,var(--bg) 600px) fixed}}
+:root[data-theme="dark"] body{background:radial-gradient(circle at 92% 4%,rgba(255,200,87,.12),transparent 19rem),linear-gradient(180deg,#0b3850 0,#0b2638 300px,var(--bg) 600px) fixed}
+.w{max-width:1100px;padding:clamp(12px,2.5vw,24px)}
+.c{border:2px solid var(--line);border-radius:20px;box-shadow:0 7px 0 rgba(8,126,164,.07),0 14px 28px rgba(15,60,85,.07)}
+h1{color:var(--ink);font-size:clamp(20px,3vw,27px)}h2{color:var(--pri)}
+button{border:2px solid color-mix(in srgb,var(--ink) 15%,var(--pri));border-radius:13px;background:linear-gradient(145deg,color-mix(in srgb,var(--pri) 82%,#fff),var(--pri));box-shadow:0 3px 0 color-mix(in srgb,var(--pri) 68%,var(--ink));font-weight:700;min-height:40px}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--pri) 68%,var(--ink))}
+button.s{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 2px 0 var(--line)}button.d{background:linear-gradient(145deg,#f27575,var(--bad));color:#fff;border-color:var(--bad)}button.on{background:linear-gradient(145deg,#58d37a,var(--ok));color:#fff;border-color:var(--ok)}
+input,select{border:2px solid var(--line);border-radius:11px}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.code{display:inline-block;margin:5px 0;padding:4px 14px;border:2px dashed color-mix(in srgb,var(--pri) 45%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--pri) 8%,var(--card));text-shadow:0 2px 0 color-mix(in srgb,var(--acc) 40%,transparent)}
+th{background:color-mix(in srgb,var(--pri) 9%,var(--card));color:var(--ink);border-bottom:2px solid var(--line)}td,th{padding:9px 7px}
+.bar{border:1px solid var(--line);height:10px}.bar i{background:linear-gradient(90deg,var(--pri),#52c5d8)}
+.r{padding:8px 6px}.g{gap:14px}
+#cc{display:flex;gap:8px;flex-wrap:wrap}#cc button{margin:2px}
+@media(max-width:600px){.w{padding:10px}.c{padding:14px}.code{font-size:34px}.g{grid-template-columns:1fr}table{font-size:12px}td,th{padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>

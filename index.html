@@ -6,9 +6,9 @@
 <link rel="icon" href="data:,">
 <title>Hải trình và tư liệu lịch sử Hoàng Sa, Trường Sa</title>
 <style>
-:root{--bg:#f2f7fc;--card:#ffffff;--ink:#102a43;--mut:#486581;--pri:#1C7ED6;--acc:#F2A541;--ok:#2b8a3e;--bad:#c92a2a;--line:#d9e2ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b2a;--card:#15263a;--ink:#e6f1ff;--mut:#9fb3c8;--pri:#4DABF7;--acc:#F2A541;--ok:#51cf66;--bad:#ff8787;--line:#243b53}}
-:root[data-theme="dark"]{--bg:#0d1b2a;--card:#15263a;--ink:#e6f1ff;--mut:#9fb3c8;--pri:#4DABF7;--acc:#F2A541;--ok:#51cf66;--bad:#ff8787;--line:#243b53}
+:root{--bg:#edf8ff;--card:#fffdf4;--ink:#17324d;--mut:#526b82;--pri:#087ea4;--acc:#ffb703;--ok:#2b8a3e;--bad:#c92a2a;--line:#c3ddeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071c2b;--card:#102a3c;--ink:#e9f7ff;--mut:#adc4d4;--pri:#39c3df;--acc:#ffc857;--ok:#51cf66;--bad:#ff8787;--line:#315065}}
+:root[data-theme="dark"]{--bg:#071c2b;--card:#102a3c;--ink:#e9f7ff;--mut:#adc4d4;--pri:#39c3df;--acc:#ffc857;--ok:#51cf66;--bad:#ff8787;--line:#315065}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 14%,var(--bg)),var(--bg) 320px) fixed;color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
 .w{max-width:760px;margin:0 auto;padding:16px}
@@ -64,6 +64,30 @@ figure{margin:10px 0 0;text-align:center}figure img{max-width:100%;max-height:32
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .sh{animation:shake .3s}
 .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+/* Bright, original sea-adventure art direction */
+body{background:radial-gradient(circle at 12% 5%,rgba(255,183,3,.16),transparent 22rem),linear-gradient(180deg,#c9f0ff 0,#eaf8ff 250px,var(--bg) 540px) fixed;color:var(--ink);font-family:system-ui,"Trebuchet MS","Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:radial-gradient(circle at 12% 5%,rgba(255,200,87,.12),transparent 22rem),linear-gradient(180deg,#0b3850 0,#0b2638 280px,var(--bg) 580px) fixed}}
+:root[data-theme="dark"] body{background:radial-gradient(circle at 12% 5%,rgba(255,200,87,.12),transparent 22rem),linear-gradient(180deg,#0b3850 0,#0b2638 280px,var(--bg) 580px) fixed}
+.w{max-width:900px;padding:clamp(12px,3vw,24px)}
+.top{font-weight:700;color:var(--ink);padding:5px 2px}
+.top-r{gap:7px}
+.c{border:2px solid var(--line);border-radius:22px;box-shadow:0 8px 0 rgba(8,126,164,.08),0 16px 30px rgba(15,60,85,.08);animation:pop .24s ease-out}
+h1,h2{letter-spacing:.01em}
+.b{border:2px solid color-mix(in srgb,var(--ink) 15%,var(--pri));border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--pri) 82%,#fff),var(--pri));box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 65%,var(--ink));font-weight:750}
+.b:active:not(:disabled){box-shadow:0 1px 0 color-mix(in srgb,var(--pri) 65%,var(--ink));transform:translateY(3px) scale(.99)}
+.b.o{background:var(--card);box-shadow:0 3px 0 var(--line);border-color:var(--line)}
+.b.o:hover:not(:disabled){border-color:var(--pri);box-shadow:0 3px 0 color-mix(in srgb,var(--pri) 28%,var(--line))}
+.nb{width:38px;height:38px;border:2px solid var(--line);font-weight:800}.nb.on{background:var(--acc);color:#493509;border-color:#d38e00}.nv{gap:8px}
+.voyage{border:2px solid color-mix(in srgb,var(--pri) 35%,var(--line));border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 7%,var(--card)),var(--card));box-shadow:0 5px 0 rgba(8,126,164,.08)}
+.route-line{stroke-dasharray:10 8;stroke-width:5}.route-stop{stroke-width:3.5}.route-names li{border-width:2px;border-radius:12px;background:color-mix(in srgb,var(--pri) 4%,var(--card));padding:8px 10px}.route-names li span{display:block;font-weight:800;color:var(--pri);margin-bottom:3px}.route-names li.current{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 30%,var(--line))}
+.story-hero{display:grid;grid-template-columns:minmax(0,1fr) 175px;align-items:center;gap:16px;padding:clamp(16px,4vw,28px);border:2px solid #8fd4e5;border-radius:24px;background:radial-gradient(circle at 80% 20%,rgba(255,183,3,.2),transparent 9rem),linear-gradient(135deg,#faffff,#dff6ff);box-shadow:inset 0 -7px 0 rgba(8,126,164,.06),0 8px 0 rgba(8,126,164,.08)}
+.home-heading{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:10px}.home-heading .captain-art{width:105px}
+.story-hero h1{font-size:clamp(22px,4vw,32px);color:#064f6b}.story-hero p{font-size:17px}.captain-art{width:100%;max-width:165px;filter:drop-shadow(0 8px 4px rgba(16,55,73,.16));animation:captainBob 2.8s ease-in-out infinite}.story-note{font-size:12px;color:var(--mut);border-left:4px solid var(--acc);padding:5px 10px;background:rgba(255,255,255,.58);border-radius:0 9px 9px 0}
+.mt-tag{border:2px solid color-mix(in srgb,var(--pri) 28%,var(--line));font-weight:800}.fb{border:1px solid color-mix(in srgb,var(--pri) 18%,var(--line));border-left:5px solid var(--pri)}.fb.ok{border-left-color:var(--ok)}.fb.no{border-left-color:var(--bad)}
+.badge-item{border:2px solid var(--line);border-radius:16px;box-shadow:0 4px 0 rgba(8,126,164,.08)}.badge-item.earned{border-color:color-mix(in srgb,var(--acc) 65%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card))}
+input{border-width:2px}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@keyframes captainBob{50%{transform:translateY(-5px) rotate(1deg)}}
+@media(max-width:560px){.story-hero{grid-template-columns:1fr 104px;gap:8px;padding:16px}.story-hero p{font-size:15px}.captain-art{max-width:104px}.c{padding:15px}.route-names li{font-size:11px;padding:7px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -276,8 +300,9 @@ function nextM(){
 }
 function storyIntro(){
   if(S.started){intro();return}
-  hud();app.innerHTML=`<div class="c"><p class="m">${esc(DATA.cot_truyen.ghi_chu||'')}</p><h1>⛵ ${esc(DATA.meta.ten_game)}</h1><p>${esc(DATA.cot_truyen.mo_dau||'')}</p><button class="b" onclick="beginVoyage()">Bắt đầu hải trình</button><button class="b o" style="display:inline-block;width:auto" onclick="beginVoyage()">Bỏ qua cốt truyện</button></div>`;
+  hud();app.innerHTML=`<div class="c story-hero"><div><p class="story-note">${esc(DATA.cot_truyen.ghi_chu||'')}</p><p class="m">LỜI MỞ ĐẦU · HẢI TRÌNH TRI THỨC</p><h1>${esc(DATA.meta.ten_game)}</h1><p>${esc(DATA.cot_truyen.mo_dau||'')}</p><button class="b" onclick="beginVoyage()">Bắt đầu hải trình</button><button class="b o" style="display:inline-block;width:auto" onclick="beginVoyage()">Bỏ qua cốt truyện</button></div>${captainSvg()}</div>`;
 }
+function captainSvg(){return `<svg class="captain-art" viewBox="0 0 180 180" role="img" aria-label="Thủy thủ dẫn chuyện trong trò chơi"><circle cx="90" cy="90" r="79" fill="#a8e8f2"/><circle cx="132" cy="43" r="15" fill="#ffcf58"/><path d="M24 139q21-18 43 0t44 0 45 0v25H24Z" fill="#39b6ce"/><path d="M57 145q4-31 33-34 30 3 34 34l-13 19H69Z" fill="#087ea4" stroke="#17324d" stroke-width="4"/><path d="M78 107h25v24H78Z" fill="#f4b28d"/><path d="M55 78q0-39 36-42 37 3 37 42v24q-9 25-37 28-28-3-36-28Z" fill="#ffd0ad" stroke="#17324d" stroke-width="4"/><path d="M56 81q-3-37 27-49 22-10 42 7l10 34-20-16-18 3-15-7-12 20-14 15Z" fill="#17324d"/><path d="M49 53q10-30 42-31 31 0 42 28l-13 12H61Z" fill="#0a6687" stroke="#17324d" stroke-width="4"/><path d="M43 61q47-15 99 0l-5 13q-45-11-90 1Z" fill="#ffb703" stroke="#17324d" stroke-width="4"/><path d="M84 39q8-9 17 0" fill="none" stroke="#fff4c2" stroke-width="4" stroke-linecap="round"/><ellipse cx="76" cy="88" rx="5" ry="8" fill="#17324d"/><ellipse cx="108" cy="88" rx="5" ry="8" fill="#17324d"/><circle cx="77" cy="85" r="1.7" fill="#fff"/><circle cx="109" cy="85" r="1.7" fill="#fff"/><path d="M82 108q10 7 20 0" fill="none" stroke="#a94f4d" stroke-width="3" stroke-linecap="round"/><path d="m66 126 24 18 24-18-4 23-20 15-20-15Z" fill="#ffb703" stroke="#17324d" stroke-width="3"/><path d="M90 143v22" stroke="#fff4c2" stroke-width="4"/></svg>`}
 function beginVoyage(){S.started=true;intro()}
 
 function go(i){if(!(UNL||CTL.free)||i<0||i>5)return;S.m=i;S.tokm=0;intro()}
@@ -316,8 +341,7 @@ function init(){
 }
 function home(){
   app.innerHTML=`<div class="c">
-    <h1>⛵ ${esc(DATA.meta.ten_game)}</h1>
-    <p>${esc(DATA.meta.doi_tuong)} · Tầng 1 ôn tập sách giáo khoa, Tầng 2 khám phá tư liệu và các vùng biển.</p>
+    <div class="home-heading"><div><p class="m">HẢI TRÌNH TRI THỨC</p><h1>⛵ ${esc(DATA.meta.ten_game)}</h1><p>${esc(DATA.meta.doi_tuong)} · Tầng 1 ôn tập sách giáo khoa, Tầng 2 khám phá tư liệu và các vùng biển.</p></div>${captainSvg()}</div>
     <p class="fb">${esc(DATA.huong_dan_giao_vien.muc_dich)}</p>
     <p><a href="huong-dan.html">Hướng dẫn cho giáo viên</a></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">

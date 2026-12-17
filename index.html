@@ -88,6 +88,70 @@ h1,h2{letter-spacing:.01em}
 input{border-width:2px}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @keyframes captainBob{50%{transform:translateY(-5px) rotate(1deg)}}
 @media(max-width:560px){.story-hero{grid-template-columns:1fr 104px;gap:8px;padding:16px}.story-hero p{font-size:15px}.captain-art{max-width:104px}.c{padding:15px}.route-names li{font-size:11px;padding:7px}}
+/* Adventure style inspired by the supplied prototype; educational content remains data-driven. */
+.top{position:sticky;top:0;z-index:12;margin:0 0 10px;padding:10px 14px;border:1px solid #064f6b;border-radius:0 0 16px 16px;background:linear-gradient(105deg,#064f6b,#087ea4 62%,#1597b8);color:#f5fcff;box-shadow:0 5px 14px rgba(5,50,75,.22)}
+.top #tm,.top #st{color:#f5fcff}.top .sc-b{color:#ffdb74}.top .audio-btn,.top .th-btn{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.38)}
+.voyage-banner{position:relative;isolation:isolate;overflow:hidden;margin:0 0 14px;border:2px solid #8fd4e5;border-radius:18px;background:linear-gradient(180deg,#bfefff,#168eb3 62%,#07547b);box-shadow:inset 0 -5px 0 rgba(255,255,255,.16),0 6px 0 rgba(8,126,164,.09)}
+.voyage-banner svg{display:block;width:100%;height:auto;max-width:none;margin:0}
+.voyage-banner-copy{position:absolute;z-index:2;left:12px;top:10px;max-width:calc(100% - 86px);display:grid;gap:2px;color:#fff;text-shadow:0 2px 5px #063d5bcc}
+.voyage-banner-copy span{font-size:10px;font-weight:900;letter-spacing:.14em}.voyage-banner-copy strong{font-size:clamp(13px,2.4vw,18px);line-height:1.25}
+.voyage-avatar{position:absolute;z-index:2;right:10px;bottom:7px;width:62px;height:62px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.78);border-radius:50%;background:rgba(217,249,255,.86);box-shadow:0 4px 12px #063d5b55}
+.voyage-avatar .captain-art{display:block;width:58px;max-width:100%;filter:drop-shadow(0 2px 2px #1234);animation:captainBob 2.8s ease-in-out infinite}
+.sea-wave-back{animation:seaDrift 8s linear infinite}.sea-wave-front{animation:seaDrift 5s linear infinite reverse}
+@keyframes seaDrift{to{transform:translateX(-36px)}}
+.home-heading{align-items:center}.home-heading h1{font-size:clamp(20px,4vw,28px);line-height:1.25}.home-heading .captain-art{display:none}
+.c{background:linear-gradient(155deg,color-mix(in srgb,var(--card) 97%,#e5f8ff),var(--card));border-color:color-mix(in srgb,var(--pri) 35%,var(--line))}
+.c h2{line-height:1.35}.o{border-width:2px;border-radius:14px;padding:12px 14px;box-shadow:0 3px 0 color-mix(in srgb,var(--line) 80%,transparent)}
+.o:hover:not(:disabled){transform:translateX(3px);box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 28%,var(--line))}
+.fb{box-shadow:0 3px 12px rgba(8,70,95,.06)}.story-hero{background:radial-gradient(circle at 85% 20%,rgba(255,183,3,.2),transparent 10rem),linear-gradient(135deg,#faffff,#dff6ff)}
+:root[data-theme="dark"] .story-hero{background:radial-gradient(circle at 85% 20%,rgba(255,200,87,.1),transparent 10rem),linear-gradient(135deg,#102a3c,#12394d)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .story-hero{background:radial-gradient(circle at 85% 20%,rgba(255,200,87,.1),transparent 10rem),linear-gradient(135deg,#102a3c,#12394d)}}
+@media(max-width:560px){.top{border-radius:0 0 13px 13px;padding:8px 10px}.voyage-banner{border-radius:14px;margin-bottom:11px}.voyage-avatar{width:48px;height:48px;right:7px;bottom:6px}.voyage-avatar .captain-art{width:46px}.voyage-banner-copy{left:9px;top:8px;max-width:calc(100% - 68px)}.voyage-banner-copy span{font-size:9px}.home-heading{grid-template-columns:1fr}.o:hover:not(:disabled){transform:none}}
+:root{--bg:#f1f8ff;--card:#fff;--ink:#12263f;--mut:#415a77;--pri:#1c7ed6;--acc:#f2a541;--ok:#2b9348;--bad:#d6336c;--line:#c5ddf5}
+:root[data-theme="dark"]{--bg:#0b1a2e;--card:#12263f;--ink:#eaf3ff;--mut:#a9c3e0;--pri:#4da8f0;--acc:#f2a541;--ok:#51cf66;--bad:#ff8787;--line:#26466e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a2e;--card:#12263f;--ink:#eaf3ff;--mut:#a9c3e0;--pri:#4da8f0;--acc:#f2a541;--ok:#51cf66;--bad:#ff8787;--line:#26466e}}
+body{font-size:17px;background:radial-gradient(circle at 14% 8%,rgba(242,165,65,.16),transparent 22rem),linear-gradient(180deg,#d9f0ff 0,#f1f8ff 360px,var(--bg) 650px) fixed}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:radial-gradient(circle at 14% 8%,rgba(242,165,65,.1),transparent 22rem),linear-gradient(180deg,#132d52 0,#0b1a2e 440px,var(--bg) 700px) fixed}}
+:root[data-theme="dark"] body{background:radial-gradient(circle at 14% 8%,rgba(242,165,65,.1),transparent 22rem),linear-gradient(180deg,#132d52 0,#0b1a2e 440px,var(--bg) 700px) fixed}
+.top{margin-left:calc(-1 * clamp(12px,3vw,24px));margin-right:calc(-1 * clamp(12px,3vw,24px));padding-left:clamp(12px,3vw,24px);padding-right:clamp(12px,3vw,24px);border-radius:0;background:linear-gradient(90deg,#0b4f94,#1c7ed6);box-shadow:0 3px 12px rgba(0,0,0,.22)}
+.voyage-banner{border-color:rgba(255,255,255,.46);border-radius:22px;box-shadow:0 10px 26px rgba(11,79,148,.22)}
+.voyage-banner svg{height:clamp(142px,23vw,214px);object-fit:cover}
+.voyage-banner-copy{left:16px;top:14px;letter-spacing:.01em}.voyage-banner-copy span{font-size:11px;letter-spacing:.18em}.voyage-banner-copy strong{font-size:clamp(15px,2.6vw,22px)}
+.voyage-avatar{width:70px;height:70px;right:14px;bottom:12px;border:3px solid #fff;box-shadow:0 5px 12px #061a2d66}
+.voyage-avatar .captain-art{width:66px}
+.c{border-radius:20px;box-shadow:0 9px 26px rgba(11,79,148,.14)}
+.b.o{border:2px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);padding:12px 14px;text-align:left}
+.b.o:hover:not(:disabled){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 8%,var(--card));box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 38%,var(--line))}
+.b.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));box-shadow:0 3px 0 color-mix(in srgb,var(--ok) 42%,var(--line))}
+.b.o.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));box-shadow:0 3px 0 color-mix(in srgb,var(--bad) 38%,var(--line))}
+.guide-bubble{display:flex;align-items:center;gap:10px;margin:10px 0 12px;padding:9px 12px;border-radius:16px;background:color-mix(in srgb,var(--pri) 10%,var(--card));border:1px solid color-mix(in srgb,var(--pri) 25%,var(--line))}
+.guide-bubble .guide-face{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--blue-l,#d0ebff);overflow:hidden}
+.guide-bubble .captain-art{width:50px;max-width:none;animation:captainBob 2.8s ease-in-out infinite}
+.guide-bubble .guide-say{padding:7px 11px;border-radius:14px;background:var(--card);box-shadow:0 3px 10px rgba(11,79,148,.08);font-size:14px;line-height:1.4}
+.guide-bubble .guide-say b{display:block;color:var(--pri);font-size:12px;margin-bottom:2px}
+@media(max-width:560px){.top{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.voyage-banner{border-radius:16px}.voyage-banner svg{height:142px}.voyage-avatar{width:52px;height:52px;right:8px;bottom:8px}.voyage-avatar .captain-art{width:48px}.voyage-banner-copy{left:10px;top:10px;max-width:calc(100% - 72px)}.voyage-banner-copy span{font-size:9px}.guide-bubble{gap:8px;padding:8px}.guide-bubble .guide-face{flex-basis:42px;width:42px;height:42px}.guide-bubble .captain-art{width:44px}.guide-bubble .guide-say{font-size:13px}}
+/* Adventure game skin refinements */
+.w{max-width:960px;padding:0 clamp(12px,3vw,24px) 28px}
+.top{position:sticky;top:0;z-index:12;margin:0 calc(-1 * clamp(12px,3vw,24px)) 10px;padding:10px clamp(12px,3vw,24px);border:0;border-radius:0 0 16px 16px;background:linear-gradient(90deg,#0b4f94,#1c7ed6);color:#fff;box-shadow:0 3px 12px #0003;font-weight:700}
+.top #tm,.top #st{color:#f5fcff}.top .sc-b{color:#ffdb74}.top .audio-btn,.top .th-btn{background:#ffffff26;color:#fff;border-color:#ffffff60}
+.c{border:2px solid color-mix(in srgb,var(--pri) 30%,var(--line));border-radius:22px;box-shadow:0 8px 0 #087ea414,0 16px 30px #0f3c5514;padding:clamp(15px,3vw,22px);counter-reset:answer}
+h1,h2{line-height:1.32}h1{font-size:clamp(21px,4vw,29px)}h2{font-size:clamp(18px,3vw,22px)}
+.b{border:2px solid color-mix(in srgb,var(--ink) 15%,var(--pri));border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--pri) 82%,#fff),var(--pri));box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 65%,var(--ink));font-weight:750}
+.b.o{display:flex;align-items:center;gap:10px;min-height:54px;width:100%;margin:9px 0;padding:11px 14px;text-align:left;border:2px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);line-height:1.45}
+.b.o::before{content:counter(answer);counter-increment:answer;display:inline-grid;flex:0 0 28px;width:28px;height:28px;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--pri) 13%,var(--card));color:var(--pri);font-weight:900}
+.b.o:hover:not(:disabled){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 8%,var(--card))}.b.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.b.o.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.voyage{border:2px solid color-mix(in srgb,var(--pri) 35%,var(--line));border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 7%,var(--card)),var(--card));box-shadow:0 5px 0 #087ea414;padding:10px 12px}.route-line{stroke-dasharray:10 8;stroke-width:5}.route-stop{stroke-width:3.5}.route-names li{border-width:2px;border-radius:12px;padding:8px 10px}
+.voyage-banner{border:2px solid #ffffffb3;border-radius:22px;box-shadow:0 10px 26px #0b4f9438}.voyage-banner svg{height:clamp(210px,29vw,270px);object-fit:cover}
+.voyage-banner-copy{left:clamp(12px,3vw,20px);top:14px;text-shadow:0 2px 6px #063d5bcc}.voyage-banner-copy span{font-size:11px;letter-spacing:.18em}.voyage-banner-copy strong{font-size:clamp(16px,2.8vw,24px)}
+.voyage-avatar{width:72px;height:72px;border:3px solid #fff;box-shadow:0 5px 12px #061a2d66}.voyage-avatar .captain-art{width:66px;margin:0}
+.sea-creature{transform-box:fill-box;transform-origin:center;animation:seaCreatureBob 3.2s ease-in-out infinite}@keyframes seaCreatureBob{50%{transform:translateY(-6px) rotate(2deg)}}
+.guide-bubble{gap:10px;margin:10px 0 15px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--pri) 30%,var(--line));border-radius:17px;box-shadow:0 4px 12px #0b4f9412}
+.guide-bubble .guide-face{flex-basis:50px;width:50px;height:50px;background:#cfefff}.guide-bubble .captain-art{width:50px;margin:0}
+.guide-bubble .guide-say{padding:9px 12px;border-radius:14px;background:var(--card);box-shadow:0 3px 10px #0b4f9414;font-size:14px;line-height:1.45}.guide-bubble .guide-say b{color:var(--pri);font-size:12px}
+@media(max-width:560px){.top{border-radius:0 0 13px 13px;padding-top:8px;padding-bottom:8px}.c{padding:15px}.route-names{grid-template-columns:repeat(2,minmax(0,1fr))}.voyage-banner{border-radius:16px;margin-bottom:11px}.voyage-banner svg{height:178px}.voyage-avatar{width:54px;height:54px;right:8px;bottom:8px}.voyage-avatar .captain-art{width:49px}.voyage-banner-copy{left:10px;top:10px;max-width:calc(100% - 72px)}.guide-bubble{gap:8px;padding:8px}.guide-bubble .guide-face{flex-basis:44px;width:44px;height:44px}.guide-bubble .captain-art{width:46px}.guide-bubble .guide-say{font-size:13px}.b.o{min-height:52px;padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){.captain-art,.voyage-banner .sea-wave-back,.voyage-banner .sea-wave-front,.voyage-banner .sea-creature{animation:none!important}}
+
+.home-heading .captain-art{display:block}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -300,9 +364,20 @@ function nextM(){
 }
 function storyIntro(){
   if(S.started){intro();return}
-  hud();app.innerHTML=`<div class="c story-hero"><div><p class="story-note">${esc(DATA.cot_truyen.ghi_chu||'')}</p><p class="m">LỜI MỞ ĐẦU · HẢI TRÌNH TRI THỨC</p><h1>${esc(DATA.meta.ten_game)}</h1><p>${esc(DATA.cot_truyen.mo_dau||'')}</p><button class="b" onclick="beginVoyage()">Bắt đầu hải trình</button><button class="b o" style="display:inline-block;width:auto" onclick="beginVoyage()">Bỏ qua cốt truyện</button></div>${captainSvg()}</div>`;
+  hud();app.innerHTML=`${voyageBanner()}<div class="c story-hero"><div><p class="story-note">${esc(DATA.cot_truyen.ghi_chu||'')}</p><p class="m">LỜI MỞ ĐẦU · HẢI TRÌNH TRI THỨC</p><h1>${esc(DATA.meta.ten_game)}</h1><p>${esc(DATA.cot_truyen.mo_dau||'')}</p><button class="b" onclick="beginVoyage()">Bắt đầu hải trình</button><button class="b o" style="display:inline-block;width:auto" onclick="beginVoyage()">Bỏ qua cốt truyện</button></div>${captainSvg()}</div>`;
 }
 function captainSvg(){return `<svg class="captain-art" viewBox="0 0 180 180" role="img" aria-label="Thủy thủ dẫn chuyện trong trò chơi"><circle cx="90" cy="90" r="79" fill="#a8e8f2"/><circle cx="132" cy="43" r="15" fill="#ffcf58"/><path d="M24 139q21-18 43 0t44 0 45 0v25H24Z" fill="#39b6ce"/><path d="M57 145q4-31 33-34 30 3 34 34l-13 19H69Z" fill="#087ea4" stroke="#17324d" stroke-width="4"/><path d="M78 107h25v24H78Z" fill="#f4b28d"/><path d="M55 78q0-39 36-42 37 3 37 42v24q-9 25-37 28-28-3-36-28Z" fill="#ffd0ad" stroke="#17324d" stroke-width="4"/><path d="M56 81q-3-37 27-49 22-10 42 7l10 34-20-16-18 3-15-7-12 20-14 15Z" fill="#17324d"/><path d="M49 53q10-30 42-31 31 0 42 28l-13 12H61Z" fill="#0a6687" stroke="#17324d" stroke-width="4"/><path d="M43 61q47-15 99 0l-5 13q-45-11-90 1Z" fill="#ffb703" stroke="#17324d" stroke-width="4"/><path d="M84 39q8-9 17 0" fill="none" stroke="#fff4c2" stroke-width="4" stroke-linecap="round"/><ellipse cx="76" cy="88" rx="5" ry="8" fill="#17324d"/><ellipse cx="108" cy="88" rx="5" ry="8" fill="#17324d"/><circle cx="77" cy="85" r="1.7" fill="#fff"/><circle cx="109" cy="85" r="1.7" fill="#fff"/><path d="M82 108q10 7 20 0" fill="none" stroke="#a94f4d" stroke-width="3" stroke-linecap="round"/><path d="m66 126 24 18 24-18-4 23-20 15-20-15Z" fill="#ffb703" stroke="#17324d" stroke-width="3"/><path d="M90 143v22" stroke="#fff4c2" stroke-width="4"/></svg>`}
+function adventureSeaSvg(){return `<svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Cảnh phiêu lưu giả tưởng trên biển, không phải bản đồ lãnh thổ" focusable="false">
+<defs><linearGradient id="adv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1683bd"/><stop offset=".62" stop-color="#a7e8f7"/><stop offset="1" stop-color="#f4d994"/></linearGradient><linearGradient id="adv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31b4d1"/><stop offset="1" stop-color="#07547b"/></linearGradient><radialGradient id="adv-creature" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#b184eb"/><stop offset="1" stop-color="#5a2f8f"/></radialGradient></defs>
+<rect width="900" height="260" fill="url(#adv-sky)"/><circle cx="750" cy="62" r="38" fill="#ffe08a" opacity=".95"/><circle cx="750" cy="62" r="58" fill="#fff2bd" opacity=".22"/>
+<g fill="#fff" opacity=".76"><ellipse cx="130" cy="63" rx="48" ry="15"/><ellipse cx="158" cy="55" rx="30" ry="18"/><ellipse cx="182" cy="64" rx="42" ry="13"/><ellipse cx="505" cy="76" rx="42" ry="13"/><ellipse cx="530" cy="67" rx="28" ry="17"/><ellipse cx="553" cy="76" rx="40" ry="12"/></g>
+<path d="M0 154q45-14 90 0t90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0 90 0V260H0Z" fill="url(#adv-sea)"/>
+<g class="sea-wave-back" fill="none" stroke="#b9f4ff" stroke-width="5" opacity=".72"><path d="M-30 177q35-18 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0"/></g>
+<g transform="translate(345 82)"><path d="M-74 95h152l-20 27h-112z" fill="#68452d" stroke="#352719" stroke-width="4"/><path d="M2 7v89" stroke="#50331e" stroke-width="7"/><path d="M-1 17-1 84-64 84Q-60 37-1 17Z" fill="#fff8e9" stroke="#087ea4" stroke-width="3"/><path d="M8 26 8 84 59 84Q55 45 8 26Z" fill="#ffc857" stroke="#bd7d21" stroke-width="3"/><path d="M3 7l35 11L3 29Z" fill="#e87557"/><circle cx="-33" cy="103" r="4" fill="#ffe08a"/><circle cx="0" cy="103" r="4" fill="#ffe08a"/><circle cx="34" cy="103" r="4" fill="#ffe08a"/></g>
+<g transform="translate(660 178)" aria-hidden="true"><g class="sea-creature"><path d="M-70 12C-89-23-63-58-20-63 19-68 54-42 56-8 58 22 31 41 0 39-30 37-50 30-70 12Z" fill="url(#adv-creature)" stroke="#3b1a70" stroke-width="4"/><path d="M-47 13q-14 36-37 35m53-24q-3 36-23 47m41-46q12 34 1 51m16-56q28 24 29 45m10-55q35 8 49 30" fill="none" stroke="#5a2f8f" stroke-width="15" stroke-linecap="round"/><circle cx="-24" cy="-10" r="11" fill="#ffe066"/><circle cx="18" cy="-10" r="11" fill="#ffe066"/><ellipse cx="-24" cy="-9" rx="3" ry="7" fill="#15213a"/><ellipse cx="18" cy="-9" rx="3" ry="7" fill="#15213a"/><path d="M-14 14q14 10 29 0" fill="none" stroke="#3b1a70" stroke-width="4" stroke-linecap="round"/></g></g>
+<g class="sea-wave-front" fill="none" stroke="#e2fbff" stroke-width="4" opacity=".88"><path d="M-50 218q30-15 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/></g></svg>`}
+function voyageBanner(){const name=CH[S&&S.m]&&CH[S.m].ten||DATA.meta.ten_game;return `<div class="voyage-banner">${adventureSeaSvg()}<div class="voyage-banner-copy"><span>HẢI TRÌNH TRI THỨC</span><strong>${esc(name)}</strong></div></div>`}
+function guideBubble(){return `<div class="guide-bubble"><span class="guide-face">${captainSvg()}</span><div class="guide-say"><b>Thuyền trưởng đồng hành</b>Cùng đọc kĩ thử thách trên hải trình nhé!</div></div>`}
 function beginVoyage(){S.started=true;intro()}
 
 function go(i){if(!(UNL||CTL.free)||i<0||i>5)return;S.m=i;S.tokm=0;intro()}
@@ -341,6 +416,7 @@ function init(){
 }
 function home(){
   app.innerHTML=`<div class="c">
+    ${voyageBanner()}
     <div class="home-heading"><div><p class="m">HẢI TRÌNH TRI THỨC</p><h1>⛵ ${esc(DATA.meta.ten_game)}</h1><p>${esc(DATA.meta.doi_tuong)} · Tầng 1 ôn tập sách giáo khoa, Tầng 2 khám phá tư liệu và các vùng biển.</p></div>${captainSvg()}</div>
     <p class="fb">${esc(DATA.huong_dan_giao_vien.muc_dich)}</p>
     <p><a href="huong-dan.html">Hướng dẫn cho giáo viên</a></p>
@@ -379,6 +455,7 @@ function intro(){
   }
   hud();
   app.innerHTML=`<div class="c">
+    ${voyageBanner()}
     <p class="m">${S.m<3?'TẦNG 1 · ÔN TẬP SÁCH GIÁO KHOA':'TẦNG 2 · KHÁM PHÁ TƯ LIỆU & VÙNG BIỂN'}</p>
     <h1>${esc(MS[S.m][0])}</h1>
     <p>${esc(MS[S.m][1])}</p>
@@ -424,6 +501,8 @@ function nextQ(){
     hud();
     const hintBox=(S.d===0&&S.wr>0&&q.goi_y_khi_sai)?`<div class="fb">💡 Gợi ý hỗ trợ: ${esc(q.goi_y_khi_sai)}</div>`:'';
     app.innerHTML=`<div class="c">
+      ${voyageBanner()}
+      ${guideBubble()}
       ${mtHtml(q.mt)}${imageHtml(q)}<h2>${esc(q.hoi)}</h2>
       ${hintBox}
       ${opts.map((o,i)=>`<button class="b o" onclick="ansMCQ(${i})">${esc(o.txt)}</button>`).join('')}
@@ -446,6 +525,8 @@ function nextQ(){
     hud();
     let img=imageHtml(item.tl);
     app.innerHTML=`<div class="c">
+      ${voyageBanner()}
+      ${guideBubble()}
       <div class="quote-box">
         <b>${esc(item.tl.tieu_de)}</b>
         <p style="margin:6px 0">${esc(item.tl.tom_tat)}</p>
@@ -540,6 +621,8 @@ function renderM4(){
     </div>`;
   }).join('');
   app.innerHTML=`<div class="c">
+    ${voyageBanner()}
+    ${guideBubble()}
     ${mtHtml(c.card.mt)}
     <p class="m">Chọn hoặc kéo thẻ sự kiện bên dưới thả vào đúng giai đoạn (thử tối đa 5 lần/thẻ):</p>
     <div class="tl-card" draggable="${!c.done}" ondragstart="event.dataTransfer.setData('text/plain','${esc(c.card.id)}')">
@@ -643,6 +726,8 @@ function renderM6Zone(){
     return `<button class="chip" draggable="${!c.done&&!used}" ${c.done||used?'disabled':''} ondragstart="event.dataTransfer.setData('text/plain','${esc(v.id)}')" onclick="pickZone('${esc(v.id)}')">${esc(v.ten)}</button>`;
   }).join('');
   app.innerHTML=`<div class="c">
+    ${voyageBanner()}
+    ${guideBubble()}
     ${mtHtml(c.target.mt)}
     <p class="m">Phần 1/2 · Đặt đúng tên vùng biển vào ô đang tô vàng trên sơ đồ mặt cắt (bấm hoặc kéo thả):</p>
     ${zoneDiagramSvg(c.idx,S.m6.slotsDone,-1)}
@@ -679,6 +764,8 @@ function renderM6Conv(){
   const c=S.cur,qd=SCREENS[5].data.quy_doi;
   const hl=c.cIdx===0?1:c.cIdx===1?2:3;
   app.innerHTML=`<div class="c">
+    ${voyageBanner()}
+    ${guideBubble()}
     ${mtHtml(SCREENS[5].data.quy_doi.mt)}
     <p class="m">Phần 2/2 · Bài tập quy đổi hải lí sang km (tối đa 5 lần thử):</p>
     ${zoneDiagramSvg(-1,S.m6.slotsDone,hl)}
@@ -724,6 +811,7 @@ function sum(){
   S.badges[S.m]=stars>=2;
   if(S.m===5)return endScr();
   app.innerHTML=`<div class="c">
+    ${voyageBanner()}
     <h2>${esc(MS[S.m][0])} – hoàn thành <span class="sc-b">${s}</span></h2>
     <p>Tổng điểm hiện tại: <b class="sc-b">${S.sc}</b>. Đúng ngay lần đầu: ${S.ok}/${tot}.</p>
     ${S.badges[S.m]?`<div class="fb ok">${badgeGraphic(CH[S.m],true)} <b>Đã nhận huy hiệu: ${esc(CH[S.m].huy_hieu)}</b></div>`:'<p class="m">Cần đạt ít nhất 2 sao để nhận huy hiệu chặng này.</p>'}
@@ -738,6 +826,7 @@ function endScr(){
   const T=S.sc,rk=T>=380?'Thuyền trưởng':T>=260?'Hoa tiêu':'Thuỷ thủ tập sự';
   const cf=Array.from({length:24},()=>`<i style="left:${rnd(2,96)}%;background:hsl(${rnd(195,215)} 85% ${rnd(45,65)}%);animation-delay:${(Math.random()*2.5).toFixed(1)}s"></i>`).join('');
   app.innerHTML=`<div class="c" style="text-align:center;position:relative;overflow:hidden">
+    ${voyageBanner()}
     <div class="cf">${cf}</div>
     <h1>🎓 Chúc mừng!</h1>
     <p>${esc(DATA.cot_truyen.ket_thuc||'')}</p>
@@ -764,7 +853,7 @@ function startReview(){S.reviewing=true;S.reviewAt=0;renderReview()}
 function renderReview(message=''){
   const item=S.review[S.reviewAt];
   if(!item){S.reviewing=false;app.innerHTML=`<div class="c"><h2>${S.review.length?'Đã ôn xong các câu sai.':'Chúc mừng! Bạn không có câu nào sai ngay lần đầu.'}</h2><button class="b" onclick="endScr()">Quay lại kết quả</button></div>`;return}
-  app.innerHTML=`<div class="c"><p class="m">Ôn tập ${S.reviewAt+1}/${S.review.length} · ${esc(item.id)}</p><h2>${esc(item.prompt)}</h2>${item.numeric?`<input id="review-answer" inputmode="decimal" placeholder="Nhập đáp án" aria-label="Đáp án">`:item.options.map((o,i)=>`<button class="b o" onclick="checkReview(${i})">${esc(o)}</button>`).join('')}${item.numeric?'<button class="b" onclick="checkReview(-1)">Kiểm tra</button>':''}<div id="review-fb">${message}</div></div>`;
+  app.innerHTML=`<div class="c">${voyageBanner()}<p class="m">Ôn tập ${S.reviewAt+1}/${S.review.length} · ${esc(item.id)}</p><h2>${esc(item.prompt)}</h2>${item.numeric?`<input id="review-answer" inputmode="decimal" placeholder="Nhập đáp án" aria-label="Đáp án">`:item.options.map((o,i)=>`<button class="b o" onclick="checkReview(${i})">${esc(o)}</button>`).join('')}${item.numeric?'<button class="b" onclick="checkReview(-1)">Kiểm tra</button>':''}<div id="review-fb">${message}</div></div>`;
 }
 function checkReview(i){
   const item=S.review[S.reviewAt];let ok=false;

@@ -38,6 +38,7 @@ svg{display:block;margin:0 auto;max-width:100%;height:auto}
 table{border-collapse:collapse;font-size:14px;width:100%;margin-top:8px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:center}
 details{margin-top:10px}summary{cursor:pointer;color:var(--pri);font-weight:600}
 figure{margin:10px 0 0;text-align:center}figure img{max-width:100%;max-height:320px;border-radius:12px;border:1px solid var(--line)}figcaption{font-size:12.5px;color:var(--mut);margin-top:4px}
+.img-open{display:inline-block;border:0;padding:0;background:transparent;cursor:zoom-in;max-width:100%}.img-open img{display:block}.img-dialog{max-width:min(94vw,1000px);max-height:92vh;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:14px}.img-dialog::backdrop{background:rgba(0,0,0,.78)}.img-dialog img{display:block;max-width:88vw;max-height:75vh;margin:8px auto}.img-dialog p{text-align:center}.mt-tag{display:inline-block;position:relative;margin:2px 6px 8px 0;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--pri) 13%,var(--card));border:1px solid var(--line);color:var(--ink);font-size:12px;cursor:help}.mt-tip{display:none;position:absolute;z-index:4;left:0;top:calc(100% + 5px);width:min(300px,80vw);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);box-shadow:0 4px 12px #0003;color:var(--ink);font-size:13px}.mt-tag:hover .mt-tip,.mt-tag:focus .mt-tip{display:block}
 .quote-box{background:color-mix(in srgb,var(--pri) 7%,var(--card));border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .tl-card{border-radius:14px;padding:14px;border:2px dashed var(--pri);background:color-mix(in srgb,var(--pri) 8%,var(--card));margin-bottom:12px;cursor:grab}
 .tl-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
@@ -54,6 +55,7 @@ figure{margin:10px 0 0;text-align:center}figure img{max-width:100%;max-height:32
 @keyframes pop{from{transform:scale(.96);opacity:0}}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes fall{to{transform:translateY(520px) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .sh{animation:shake .3s}
 .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
 </style>
@@ -79,7 +81,7 @@ figure{margin:10px 0 0;text-align:center}figure img{max-width:100%;max-height:32
 </div>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
-const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const DL=['Dễ','Vừa','Khó'];
@@ -121,9 +123,12 @@ function srcLine(ng){
   const extra=ng.trich_nguon_goc?` (${ng.trich_nguon_goc})`:'';
   return `Nguồn: ${cite}${tr}${extra}`;
 }
-function figHtml(file,cap){
-  return `<figure><img src="assets/${esc(file)}" alt="${esc(cap)}" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>${esc(cap)}</figcaption></figure>`;
+function figHtml(file,cap,alt=cap){
+  return `<figure><button type="button" class="img-open" aria-label="Phóng to ảnh: ${esc(cap)}" data-file="${esc(file)}" data-cap="${esc(cap)}" data-alt="${esc(alt)}" onclick="openImage(this)"><img src="assets/${esc(file)}" alt="${esc(alt)}" loading="lazy" onerror="this.closest('figure').style.display='none'"></button><figcaption>${esc(cap)}</figcaption></figure>`;
 }
+function openImage(btn){const file=btn.dataset.file,cap=btn.dataset.cap,alt=btn.dataset.alt;const d=document.createElement('dialog');d.className='img-dialog';d.innerHTML=`<button type="button" class="b" onclick="this.closest('dialog').close()">Đóng ảnh</button><img src="assets/${esc(file)}" alt="${esc(alt)}"><p>${esc(cap)}</p>`;document.body.appendChild(d);d.addEventListener('close',()=>d.remove());d.showModal()}
+function mtHtml(codes){return (codes||[]).map(code=>{const mt=(DATA.muc_tieu_day_hoc||[]).find(x=>x.ma===code);return mt?`<span class="mt-tag" tabindex="0" title="${esc(mt.noi_dung)}" aria-label="Mục tiêu ${esc(code)}: ${esc(mt.noi_dung)}">Mục tiêu: ${esc(code)}<span class="mt-tip">${esc(mt.noi_dung)}</span></span>`:''}).join(' ')}
+function imageHtml(item){const file=item&&item.hinh;if(!file)return '';const cap=DATA.anh&&DATA.anh[file]||'';return figHtml(file,cap,'Ảnh minh hoạ cho: '+(item.hoi||item.tieu_de||item.tom_tat||cap))}
 
 function validateData(d){
   if(!d||!d.meta||!d.tang_1_on_tap||!d.tang_2_kham_pha)throw new Error('Thiếu cấu trúc dữ liệu chính.');
@@ -207,7 +212,7 @@ async function joinRoom(code){
   }catch(e){return 'Không kết nối được lớp học: '+(e.message||e)}
 }
 function sync(f){
-  if(!NET||!S)return;
+  if(!NET||!S||S.reviewing)return;
   const n=Date.now();
   if(!f&&n-syncT<400){clearTimeout(sync.h);sync.h=setTimeout(()=>sync(1),400);return}
   syncT=n;
@@ -220,6 +225,7 @@ function sync(f){
     sc:S.sc,
     r:Array.from({length:6},(_,i)=>S.res[i]?S.res[i].length:0),
     er:S.er,
+    qerr:S.qerr||{},
     t:firebase.database.ServerValue.TIMESTAMP
   }).catch(()=>{});
 }
@@ -277,13 +283,15 @@ function hud(){
 
 function init(){
   UNL=false;
-  S={m:0,q:0,ok:0,sc:0,st:0,wr:0,d:0,cur:null,tokm:0,ms:Array(6).fill(0),res:[],er:{},used:{},m4:{},m6:{}};
+  S={m:0,q:0,ok:0,sc:0,st:0,wr:0,d:0,cur:null,tokm:0,ms:Array(6).fill(0),res:[],er:{},qerr:{},goal:{},review:[],used:{},m4:{},m6:{}};
   home();
 }
 function home(){
   app.innerHTML=`<div class="c">
     <h1>⛵ ${esc(DATA.meta.ten_game)}</h1>
     <p>${esc(DATA.meta.doi_tuong)} · Tầng 1 ôn tập sách giáo khoa, Tầng 2 khám phá tư liệu và các vùng biển.</p>
+    <p class="fb">${esc(DATA.huong_dan_giao_vien.muc_dich)}</p>
+    <p><a href="huong-dan.html">Hướng dẫn cho giáo viên</a></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
       <input id="n1" placeholder="Tên của bạn" value="${esc(PL.name)}" style="flex:1;min-width:180px">
       <input id="c1" placeholder="Mã lớp (nếu có)" value="${esc(PL.cls)}" style="width:160px;text-transform:uppercase">
@@ -386,7 +394,7 @@ function nextQ(){
     const hintBox=(S.d===0&&S.wr>0&&q.goi_y_khi_sai)?`<div class="fb">💡 Gợi ý hỗ trợ: ${esc(q.goi_y_khi_sai)}</div>`:'';
     app.innerHTML=`<div class="c">
       ${voyageSvg(S.q-1,NQ[m])}
-      <h2>${esc(q.hoi)}</h2>
+      ${mtHtml(q.mt)}${imageHtml(q)}<h2>${esc(q.hoi)}</h2>
       ${hintBox}
       ${opts.map((o,i)=>`<button class="b o" onclick="ansMCQ(${i})">${esc(o.txt)}</button>`).join('')}
       <p class="src">${esc(srcLine(q.nguon))}</p>
@@ -406,9 +414,7 @@ function nextQ(){
     const opts=shuf(item.q.lua_chon.map((txt,idx)=>({txt,ok:idx===item.q.dap_an})));
     S.cur={type:'m5',item,opts,att:0,done:false};
     hud();
-    let img='';
-    if(item.tl.id==='TL3')img=figHtml('hinh-2-4-moc-ban.jpg',srcLine(item.tl.nguon));
-    else if(item.tl.id==='TL2')img=figHtml('hinh-2-3-tuong-dai-ly-son.jpg',srcLine(item.tl.nguon));
+    let img=imageHtml(item.tl);
     app.innerHTML=`<div class="c">
       <div class="quote-box">
         <b>${esc(item.tl.tieu_de)}</b>
@@ -416,7 +422,7 @@ function nextQ(){
         <div class="src">${esc(srcLine(item.tl.nguon))}</div>
         ${img}
       </div>
-      <h2>${esc(item.q.hoi)}</h2>
+      ${mtHtml(item.q.mt||item.tl.mt)}<h2>${esc(item.q.hoi)}</h2>
       ${opts.map((o,i)=>`<button class="b o" onclick="ansM5(${i})">${esc(o.txt)}</button>`).join('')}
       <div id="fb"></div>
     </div>`;
@@ -432,7 +438,7 @@ function nextQ(){
     }else{
       const cIdx=S.q-1-zones.length;
       const conv=S.m6.conv[cIdx];
-      S.cur={type:'m6conv',conv,cIdx,att:0,done:false};
+      S.cur={type:'m6conv',conv:{...conv,mt:SCREENS[5].data.quy_doi.mt,id:'QD'+(cIdx+1)},cIdx,att:0,done:false};
       hud();
       renderM6Conv();
     }
@@ -441,6 +447,8 @@ function nextQ(){
 
 function recordScore(ok,att){
   const first=ok&&att===0;
+  const c=S.cur,meta=c&&(c.type==='mcq'?c.q:c.type==='m4'?c.card:c.type==='m5'?(c.item.q.mt?c.item.q:c.item.tl):c.type==='m6zone'?c.target:c.conv);
+  if(meta&&!c.goalLogged){c.goalLogged=true;(meta.mt||[]).forEach(code=>{if(!S.goal[code])S.goal[code]={seen:0,first:0};S.goal[code].seen++;if(first)S.goal[code].first++})}
   if(ok){
     const pt=Math.max(3,10-2*att)+(first&&S.st>=2?5:0);
     S.sc+=pt;S.ms[S.m]+=pt;
@@ -454,9 +462,19 @@ function recordScore(ok,att){
 function recordError(){
   const k=errKeyFor(S.m);
   S.er[k]=(S.er[k]||0)+1;
+  const c=S.cur;if(c){const meta=c.type==='mcq'?c.q:c.type==='m4'?c.card:c.type==='m5'?c.item.q:c.type==='m6zone'?c.target:c.conv;const id=meta.id||(c.type==='m6conv'?'QD'+(c.cIdx+1):'');if(id)S.qerr[id]=(S.qerr[id]||0)+1;if(c.att===0&&!c.reviewSaved){c.reviewSaved=true;S.review.push(reviewData(c,meta,id))}}
   const card=app.firstElementChild;
   if(card){card.classList.remove('sh');void card.offsetWidth;card.classList.add('sh')}
 }
+function reviewData(c,meta,id){
+  let prompt='',answer='',options=[],explain='',source='';
+  if(c.type==='mcq'||c.type==='m5'){const q=c.type==='mcq'?c.q:c.item.q;prompt=q.hoi;answer=q.lua_chon[q.dap_an];options=q.lua_chon;explain=q.giai_thich_dung||(c.item?`Đáp án đúng: ${answer}. ${c.item.tl.tom_tat||''}`:'');source=srcLine(q.nguon||(c.item&&c.item.tl.nguon))}
+  else if(c.type==='m4'){prompt=c.card.noi_dung;answer=c.card.giai_doan;options=SCREENS[3].data.cac_giai_doan.map(g=>g.id+' – '+g.ten);explain=c.card.giai_thich||'';source=srcLine(c.card.nguon)}
+  else if(c.type==='m6zone'){prompt=c.target.mo_ta;answer=c.target.ten;options=SCREENS[5].data.cac_vung.map(v=>v.ten);explain=c.target.mo_ta;source=srcLine(c.target.nguon)}
+  else{prompt=c.conv.hoi;answer=String(c.conv.dap_an_km).replace('.',',')+' km';explain=c.conv.cach_tinh;source=srcLine(SCREENS[5].data.quy_doi.nguon)}
+  return {id,prompt,answer,options,explain,source,numeric:c.type==='m6conv'};
+}
+function objectiveResults(){return (DATA.muc_tieu_day_hoc||[]).map(mt=>({mt,data:S.goal[mt.ma]})).filter(x=>x.data&&x.data.seen>0)}
 
 function ansMCQ(i){
   const c=S.cur;if(!c||c.done)return;
@@ -489,6 +507,7 @@ function renderM4(){
     </div>`;
   }).join('');
   app.innerHTML=`<div class="c">
+    ${mtHtml(c.card.mt)}
     <p class="m">Chọn hoặc kéo thẻ sự kiện bên dưới thả vào đúng giai đoạn (thử tối đa 5 lần/thẻ):</p>
     <div class="tl-card" draggable="${!c.done}" ondragstart="event.dataTransfer.setData('text/plain','${esc(c.card.id)}')">
       <b>Thẻ ${esc(c.card.id)}</b>
@@ -591,6 +610,7 @@ function renderM6Zone(){
     return `<button class="chip" draggable="${!c.done&&!used}" ${c.done||used?'disabled':''} ondragstart="event.dataTransfer.setData('text/plain','${esc(v.id)}')" onclick="pickZone('${esc(v.id)}')">${esc(v.ten)}</button>`;
   }).join('');
   app.innerHTML=`<div class="c">
+    ${mtHtml(c.target.mt)}
     <p class="m">Phần 1/2 · Đặt đúng tên vùng biển vào ô đang tô vàng trên sơ đồ mặt cắt (bấm hoặc kéo thả):</p>
     ${zoneDiagramSvg(c.idx,S.m6.slotsDone,-1)}
     <div class="fb"><b>Mô tả vị trí đang chọn:</b> ${esc(c.target.mo_ta)}</div>
@@ -626,6 +646,7 @@ function renderM6Conv(){
   const c=S.cur,qd=SCREENS[5].data.quy_doi;
   const hl=c.cIdx===0?1:c.cIdx===1?2:3;
   app.innerHTML=`<div class="c">
+    ${mtHtml(SCREENS[5].data.quy_doi.mt)}
     <p class="m">Phần 2/2 · Bài tập quy đổi hải lí sang km (tối đa 5 lần thử):</p>
     ${zoneDiagramSvg(-1,S.m6.slotsDone,hl)}
     <h2>${esc(c.conv.hoi)}</h2>
@@ -692,10 +713,27 @@ function endScr(){
       <tr><th>Màn</th><th>Tên màn</th><th>Sao</th><th>Điểm</th></tr>
       ${MS.map((m,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${esc(m[0])}</td><td class="sc-b">${S.res[i]||'—'}</td><td>${S.ms[i]}</td></tr>`).join('')}
     </table>
+    <h2 style="margin-top:16px">Mức đạt theo mục tiêu</h2>
+    <table><tr><th>Mục tiêu</th><th>Đúng ngay lần đầu / số câu đã gặp</th></tr>${objectiveResults().map(x=>`<tr><td>${esc(x.mt.ma)}</td><td>${x.data.first}/${x.data.seen}</td></tr>`).join('')}</table>
+    <button class="b o" style="display:inline-block;width:auto" onclick="startReview()">Ôn lại các câu đã sai</button>
     <button class="b" onclick="init()">Chơi lại từ đầu</button>
     <button class="b o" style="display:inline-block;width:auto" onclick="go(0)">Ôn lại các màn</button>
   </div>`;
   hud();
+}
+function startReview(){S.reviewing=true;S.reviewAt=0;renderReview()}
+function renderReview(message=''){
+  const item=S.review[S.reviewAt];
+  if(!item){S.reviewing=false;app.innerHTML=`<div class="c"><h2>${S.review.length?'Đã ôn xong các câu sai.':'Chúc mừng! Bạn không có câu nào sai ngay lần đầu.'}</h2><button class="b" onclick="endScr()">Quay lại kết quả</button></div>`;return}
+  app.innerHTML=`<div class="c"><p class="m">Ôn tập ${S.reviewAt+1}/${S.review.length} · ${esc(item.id)}</p><h2>${esc(item.prompt)}</h2>${item.numeric?`<input id="review-answer" inputmode="decimal" placeholder="Nhập đáp án" aria-label="Đáp án">`:item.options.map((o,i)=>`<button class="b o" onclick="checkReview(${i})">${esc(o)}</button>`).join('')}${item.numeric?'<button class="b" onclick="checkReview(-1)">Kiểm tra</button>':''}<div id="review-fb">${message}</div></div>`;
+}
+function checkReview(i){
+  const item=S.review[S.reviewAt];let ok=false;
+  if(item.numeric){const val=Number(($('#review-answer').value||'').trim().replace(',','.'));ok=Math.abs(val-Number(item.answer.replace(/\s*km$/,'').replace(',','.')))<=0.05}
+  else{const picked=item.options[i];ok=picked===item.answer||picked.startsWith(item.answer+' – ')}
+  const node=$('#review-fb');
+  if(!ok){node.innerHTML=`<div class="fb no">Hãy thử lại.</div>`;return}
+  node.innerHTML=`<div class="fb ok"><b>Đúng rồi.</b> ${esc(item.explain)}<div class="src">${esc(item.source)}</div></div><button class="b" onclick="S.reviewAt++;renderReview()">${S.reviewAt+1===S.review.length?'Hoàn tất ôn tập':'Câu tiếp theo'}</button>`;
 }
 
 async function start(){

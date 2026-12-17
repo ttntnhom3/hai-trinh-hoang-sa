@@ -14,6 +14,7 @@ body{margin:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 14%
 .w{max-width:760px;margin:0 auto;padding:16px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:8px}
 .top-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:13px}
 .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(16,42,67,.06);animation:pop .25s ease-out}
 h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 10px}
 .b{font:inherit;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;margin:6px 6px 0 0;transition:transform .15s,opacity .2s;min-height:42px}
@@ -29,7 +30,7 @@ h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 10px}
 .nv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .nb{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;padding:0;transition:transform .2s}
 .nb:disabled{opacity:.5;cursor:not-allowed}.nb.on{background:var(--pri);color:#fff;border-color:var(--pri);transform:scale(1.1)}.nb.x{border-style:dashed}
-.pg{height:7px;background:var(--line);border-radius:4px;margin:4px 0 12px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--pri);transition:width .28s}
+.voyage{margin:4px 0 12px;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px}.voyage svg{width:100%;height:auto}.route-line{fill:none;stroke:var(--pri);stroke-width:4;stroke-linecap:round}.route-stop{stroke:var(--pri);stroke-width:3}.route-stop.done{fill:var(--ok)}.route-stop.current{fill:var(--acc)}.route-stop.locked{fill:var(--card);opacity:.55}.route-ship{transition:transform .45s ease}.route-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px;padding:0;list-style:none}.route-names li{border:1px solid var(--line);border-radius:9px;padding:5px 7px;font-size:12px;line-height:1.35;color:var(--mut);background:var(--bg)}.route-names li.current{border-color:var(--pri);color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--pri) 10%,var(--card))}.route-names li.locked{opacity:.55}.route-names li.done{color:var(--ink)}
 .m{color:var(--mut);font-size:14px}
 .sc-b{color:var(--acc);font-weight:700}
 .th-btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:13px}
@@ -52,9 +53,14 @@ figure{margin:10px 0 0;text-align:center}figure img{max-width:100%;max-height:32
 .chip:hover:not(:disabled){background:color-mix(in srgb,var(--pri) 14%,var(--card))}
 .chip:disabled{opacity:.4;cursor:not-allowed}
 .cf i{position:absolute;top:-14px;width:8px;height:12px;animation:fall 3.2s linear infinite;opacity:.9}
+.story-response{display:inline-block;font-weight:700;margin:2px 4px}.story-response.good{color:var(--ok);animation:glimmer .65s ease-out}.story-response.bad{color:var(--mut);animation:softNudge .25s ease-out}.badge-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0 16px}.badge-item{border:1px solid var(--line);border-radius:12px;padding:10px 7px;background:var(--bg);text-align:center;font-size:13px}.badge-item.unearned{opacity:.45;filter:grayscale(1)}.badge-item svg{width:46px;height:52px;margin:0 auto 4px}.badge-item strong{display:block;color:var(--ink)}
 @keyframes pop{from{transform:scale(.96);opacity:0}}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @keyframes fall{to{transform:translateY(520px) rotate(360deg);opacity:0}}
+@keyframes sail{50%{translate:0 -5px}}
+@keyframes glimmer{0%{filter:brightness(1)}45%{filter:brightness(1.45);transform:scale(1.04)}100%{filter:brightness(1);transform:scale(1)}}@keyframes softNudge{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media(max-width:480px){.route-names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.route-ship.sailing{animation:sail .42s ease-out}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .sh{animation:shake .3s}
 .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
@@ -68,10 +74,10 @@ figure{margin:10px 0 0;text-align:center}figure img{max-width:100%;max-height:32
 <div class="w">
   <div class="top">
     <span id="tm"></span>
-    <span class="top-r"><span id="st"></span><button type="button" class="th-btn" id="thb" onclick="toggleTheme()">🌙 Tối</button></span>
+    <span class="top-r"><span id="st"></span><button type="button" class="audio-btn" id="aud" onclick="toggleSound()">🔇 Âm thanh tắt</button><button type="button" class="th-btn" id="thb" onclick="toggleTheme()">🌙 Tối</button></span>
   </div>
   <div class="nv" id="nv"></div>
-  <div class="pg"><i id="pgb"></i></div>
+  <div class="voyage" id="voyage" aria-label="Đường hải trình"></div>
   <div id="app"></div>
   <details class="c" id="refbox" style="display:none">
     <summary>Tư liệu hình ảnh sách giáo khoa (tra cứu)</summary>
@@ -94,9 +100,10 @@ const GCOL={
   G6:{bg:'#1971C2',fg:'#ffffff'},
   G7:{bg:'#1864AB',fg:'#ffffff'}
 };
-let DATA=null,NGUON={},MS=[],NQ=[5,5,5,12,9,8],SCREENS=[];
+let DATA=null,NGUON={},MS=[],NQ=[5,5,5,12,9,8],SCREENS=[],CH=[];
 const PL={name:'',cls:''};
 let NET=null,CTL={start:true,pause:false,maxM:5,free:false,msg:null},WAIT=null,lastMsg=0,syncT=0,UNL=false,S=null;
+let audioEnabled=false,audioCtx=null;
 
 function toggleTheme(){
   const r=document.documentElement;
@@ -105,6 +112,8 @@ function toggleTheme(){
   $('#thb').textContent=dark?'🌙 Tối':'☀️ Sáng';
 }
 if(matchMedia('(prefers-color-scheme:dark)').matches)$('#thb').textContent='☀️ Sáng';
+function toggleSound(){audioEnabled=!audioEnabled;$('#aud').textContent=audioEnabled?'🔊 Âm thanh bật':'🔇 Âm thanh tắt';if(audioEnabled){const AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}}}
+function playTone(kind){if(!audioEnabled)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='good'?660:220,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.17)}
 
 function shortCite(id){
   const item=NGUON[id];
@@ -133,6 +142,7 @@ function imageHtml(item){const file=item&&item.hinh;if(!file)return '';const cap
 function validateData(d){
   if(!d||!d.meta||!d.tang_1_on_tap||!d.tang_2_kham_pha)throw new Error('Thiếu cấu trúc dữ liệu chính.');
   (d.nguon||[]).forEach(n=>{if(n&&n.id)NGUON[n.id]=n});
+  CH=Array.isArray(d.cot_truyen&&d.cot_truyen.chang)?d.cot_truyen.chang:[];
   const okMCQ=q=>{
     const v=q&&typeof q.hoi==='string'&&Array.isArray(q.lua_chon)&&q.lua_chon.length>=2&&Number.isInteger(q.dap_an)&&q.dap_an>=0&&q.dap_an<q.lua_chon.length&&q.nguon&&q.nguon.id;
     if(!v)console.warn('Bỏ qua câu hỏi thiếu dữ liệu:',q);
@@ -226,6 +236,7 @@ function sync(f){
     r:Array.from({length:6},(_,i)=>S.res[i]?S.res[i].length:0),
     er:S.er,
     qerr:S.qerr||{},
+    hh:(S.badges||[]).filter(Boolean).length,
     t:firebase.database.ServerValue.TIMESTAMP
   }).catch(()=>{});
 }
@@ -254,7 +265,7 @@ function ctl(){
 }
 function lobby(){
   if(!CTL.start){app.innerHTML=`<div class="c"><h2>Đã vào lớp ${esc(PL.cls)}</h2><p>Chờ giáo viên bắt đầu…</p></div>`;WAIT=lobby;return}
-  WAIT=null;intro();
+  WAIT=null;storyIntro();
 }
 function nextM(){
   if(NET&&!CTL.free&&S.m+1>CTL.maxM){
@@ -263,16 +274,33 @@ function nextM(){
   }
   WAIT=null;S.m++;intro();
 }
+function storyIntro(){
+  if(S.started){intro();return}
+  hud();app.innerHTML=`<div class="c"><p class="m">${esc(DATA.cot_truyen.ghi_chu||'')}</p><h1>⛵ ${esc(DATA.meta.ten_game)}</h1><p>${esc(DATA.cot_truyen.mo_dau||'')}</p><button class="b" onclick="beginVoyage()">Bắt đầu hải trình</button><button class="b o" style="display:inline-block;width:auto" onclick="beginVoyage()">Bỏ qua cốt truyện</button></div>`;
+}
+function beginVoyage(){S.started=true;intro()}
 
 function go(i){if(!(UNL||CTL.free)||i<0||i>5)return;S.m=i;S.tokm=0;intro()}
 function nav(){
   const d=(UNL||CTL.free)?'':' disabled';
-  $('#nv').innerHTML=`<button class="nb"${d} onclick="go(S.m-1)" aria-label="Màn trước">‹</button>`
-    +MS.map((_,i)=>`<button class="nb${i==S.m?' on':''}${i>=3?' x':''}"${d} onclick="go(${i})">${i+1}</button>`).join('')
-    +`<button class="nb"${d} onclick="go(S.m+1)" aria-label="Màn sau">›</button>`
+  $('#nv').innerHTML=`<button class="nb"${d} onclick="go(S.m-1)" aria-label="Chặng trước">‹</button>`
+    +MS.map((_,i)=>`<button class="nb${i==S.m?' on':''}${i>=3?' x':''}"${d} onclick="go(${i})" aria-label="Chặng ${i+1}: ${esc(CH[i]&&CH[i].ten||MS[i][0])}" title="${esc(CH[i]&&CH[i].ten||MS[i][0])}">${i+1}</button>`).join('')
+    +`<button class="nb"${d} onclick="go(S.m+1)" aria-label="Chặng sau">›</button>`
     +(UNL||CTL.free?'':'<span class="m" style="margin-left:6px">🔒 Hoàn thành cả 6 màn để mở khóa di chuyển tự do</span>');
-  const tot=NQ[S.m]||1;
-  $('#pgb').style.width=Math.min(100,S.q/tot*100)+'%';
+  renderVoyage();
+}
+function renderVoyage(){
+  const el=$('#voyage');if(!el||!CH.length)return;
+  const P=CH.map((_,i)=>({x:34+i*106,y:i%2?34:68}));
+  let d=`M${P[0].x} ${P[0].y}`;for(let i=0;i<P.length-1;i++)d+=` Q${(P[i].x+P[i+1].x)/2} ${i%2?78:18} ${P[i+1].x} ${P[i+1].y}`;
+  const total=CH.length,frac=Math.min(1,(S.q||0)/(NQ[S.m]||1)),pos=Math.min(total-1,Math.max(0,S.m+frac));
+  const seg=Math.min(total-2,Math.floor(pos)),t=pos>=total-1?1:pos-seg,shipX=P[seg].x+(P[seg+1].x-P[seg].x)*t,shipY=P[seg].y+(P[seg+1].y-P[seg].y)*t;
+  const stops=P.map((p,i)=>`<circle class="route-stop ${S.res[i]?'done':i===S.m?'current':i>S.m&&!CTL.free&&!UNL?'locked':''}" cx="${p.x}" cy="${p.y}" r="10"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="10" fill="currentColor">${i+1}</text>`).join('');
+  const markup=`<svg viewBox="0 0 600 104" role="img" aria-label="Đường hải trình trừu tượng gồm ${total} chặng"><path class="route-line" d="${d}"/><g id="routeShip" class="route-ship" transform="translate(${shipX} ${shipY-17})" aria-hidden="true"><path d="M-13 8 H13 L8 15 H-8 Z" fill="var(--pri)"/><path d="M0 -12 L9 6 H0 Z" fill="var(--acc)"/><path d="M-1 -9 L-8 6 H-1 Z" fill="var(--card)" stroke="var(--pri)" stroke-width="1.5"/></g>${stops}</svg><ol class="route-names">${CH.map((c,i)=>{const locked=i>S.m&&!CTL.free&&!UNL;return `<li class="${i===S.m?'current':S.res[i]?'done':locked?'locked':''}"><span>Chặng ${i+1}${locked?' · 🔒':''}</span><strong>${esc(c.ten)}</strong></li>`}).join('')}</ol>`;
+  if(!el.querySelector('#routeShip')){el.innerHTML=markup;return}
+  const ship=$('#routeShip');ship.setAttribute('transform',`translate(${shipX} ${shipY-17})`);
+  P.forEach((_,i)=>{const stop=el.querySelectorAll('.route-stop')[i];stop.setAttribute('class',`route-stop ${S.res[i]?'done':i===S.m?'current':i>S.m&&!CTL.free&&!UNL?'locked':''}`)});
+  el.querySelectorAll('.route-names li').forEach((li,i)=>{const locked=i>S.m&&!CTL.free&&!UNL;li.className=i===S.m?'current':S.res[i]?'done':locked?'locked':'';li.querySelector('span').textContent=`Chặng ${i+1}${locked?' · 🔒':''}`});
 }
 function hud(){
   if(!S||!MS.length)return;
@@ -283,7 +311,7 @@ function hud(){
 
 function init(){
   UNL=false;
-  S={m:0,q:0,ok:0,sc:0,st:0,wr:0,d:0,cur:null,tokm:0,ms:Array(6).fill(0),res:[],er:{},qerr:{},goal:{},review:[],used:{},m4:{},m6:{}};
+  S={m:0,q:0,ok:0,sc:0,st:0,wr:0,d:0,cur:null,tokm:0,ms:Array(6).fill(0),res:[],badges:Array(6).fill(false),er:{},qerr:{},goal:{},review:[],used:{},m4:{},m6:{},started:false};
   home();
 }
 function home(){
@@ -304,34 +332,13 @@ function home(){
 }
 async function enter(){
   PL.name=$('#n1').value.trim();PL.cls=$('#c1').value.trim().toUpperCase();
-  if(!PL.cls){intro();return}
+  if(!PL.cls){storyIntro();return}
   if(!PL.name){$('#er').textContent='Hãy nhập tên của bạn để vào lớp.';return}
   if(!cfgOK()){$('#er').textContent='Lớp học trực tuyến chưa được cấu hình. Hãy để trống mã lớp để chơi tự do.';return}
   $('#er').textContent='Đang vào lớp…';
   const e=await joinRoom(PL.cls);
   if(e){$('#er').textContent=e;return}
   lobby();
-}
-
-function voyageSvg(step,tot){
-  const W=520,H=74,x0=36,x1=W-36,dx=tot>1?(x1-x0)/(tot-1):0;
-  const bx=x0+Math.max(0,Math.min(tot-1,step))*dx;
-  let pts='';
-  for(let i=0;i<tot;i++){
-    const x=x0+i*dx,done=i<step,cur=i===step;
-    pts+=`<circle cx="${x}" cy="44" r="${cur?8:6}" fill="${done?'#F2A541':cur?'#1C7ED6':'#ffffff'}" stroke="#1C7ED6" stroke-width="2.5"/>`;
-    pts+=`<text x="${x}" y="66" font-size="11" text-anchor="middle" fill="currentColor">${i+1}</text>`;
-  }
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-label="Thanh hải trình">
-    <path d="M12 44 Q140 36 260 44 T508 44" fill="none" stroke="#74C0FC" stroke-width="3" stroke-linecap="round"/>
-    <path d="M${x0} 44 H${bx}" fill="none" stroke="#1C7ED6" stroke-width="4" stroke-linecap="round"/>
-    ${pts}
-    <g transform="translate(${bx},30)">
-      <path d="M-12 6 H12 L8 13 H-8 Z" fill="#1864AB"/>
-      <path d="M0 -14 L10 4 H0 Z" fill="#F2A541"/>
-      <path d="M-1 -11 L-9 4 H-1 Z" fill="#ffffff" stroke="#1864AB" stroke-width="1"/>
-    </g>
-  </svg>`;
 }
 
 function intro(){
@@ -393,7 +400,6 @@ function nextQ(){
     hud();
     const hintBox=(S.d===0&&S.wr>0&&q.goi_y_khi_sai)?`<div class="fb">💡 Gợi ý hỗ trợ: ${esc(q.goi_y_khi_sai)}</div>`:'';
     app.innerHTML=`<div class="c">
-      ${voyageSvg(S.q-1,NQ[m])}
       ${mtHtml(q.mt)}${imageHtml(q)}<h2>${esc(q.hoi)}</h2>
       ${hintBox}
       ${opts.map((o,i)=>`<button class="b o" onclick="ansMCQ(${i})">${esc(o.txt)}</button>`).join('')}
@@ -454,18 +460,20 @@ function recordScore(ok,att){
     S.sc+=pt;S.ms[S.m]+=pt;
   }
   if(first){S.ok++;S.tokm++;S.st++;S.wr=0}else{S.st=0;S.wr++}
-  let note='';
-  if(S.st>=3&&S.d<2){S.d++;S.st=0;note=' ⬆️ Bạn làm tốt liên tiếp, độ khó tăng lên.'}
-  if(S.wr>=2&&S.d>0){S.d--;S.wr=0;note=' ⬇️ Độ khó giảm và có thêm gợi ý để bạn luyện lại.'}
+  let note=ok?storyFeedback('dung'):'';
+  if(ok){playTone('good');animateShip()}
+  if(S.st>=3&&S.d<2){S.d++;S.st=0;note+=' ⬆️ Bạn làm tốt liên tiếp, độ khó tăng lên.'}
+  if(S.wr>=2&&S.d>0){S.d--;S.wr=0;note+=' ⬇️ Độ khó giảm và có thêm gợi ý để bạn luyện lại.'}
   return note;
 }
 function recordError(){
   const k=errKeyFor(S.m);
   S.er[k]=(S.er[k]||0)+1;
-  const c=S.cur;if(c){const meta=c.type==='mcq'?c.q:c.type==='m4'?c.card:c.type==='m5'?c.item.q:c.type==='m6zone'?c.target:c.conv;const id=meta.id||(c.type==='m6conv'?'QD'+(c.cIdx+1):'');if(id)S.qerr[id]=(S.qerr[id]||0)+1;if(c.att===0&&!c.reviewSaved){c.reviewSaved=true;S.review.push(reviewData(c,meta,id))}}
+  const c=S.cur;if(c){c.badLine=storyFeedback('sai');playTone('bad');const meta=c.type==='mcq'?c.q:c.type==='m4'?c.card:c.type==='m5'?c.item.q:c.type==='m6zone'?c.target:c.conv;const id=meta.id||(c.type==='m6conv'?'QD'+(c.cIdx+1):'');if(id)S.qerr[id]=(S.qerr[id]||0)+1;if(c.att===0&&!c.reviewSaved){c.reviewSaved=true;S.review.push(reviewData(c,meta,id))}}
   const card=app.firstElementChild;
   if(card){card.classList.remove('sh');void card.offsetWidth;card.classList.add('sh')}
 }
+function animateShip(){const ship=$('#routeShip');if(!ship)return;ship.classList.remove('sailing');void ship.getBoundingClientRect();ship.classList.add('sailing')}
 function reviewData(c,meta,id){
   let prompt='',answer='',options=[],explain='',source='';
   if(c.type==='mcq'||c.type==='m5'){const q=c.type==='mcq'?c.q:c.item.q;prompt=q.hoi;answer=q.lua_chon[q.dap_an];options=q.lua_chon;explain=q.giai_thich_dung||(c.item?`Đáp án đúng: ${answer}. ${c.item.tl.tom_tat||''}`:'');source=srcLine(q.nguon||(c.item&&c.item.tl.nguon))}
@@ -475,6 +483,7 @@ function reviewData(c,meta,id){
   return {id,prompt,answer,options,explain,source,numeric:c.type==='m6conv'};
 }
 function objectiveResults(){return (DATA.muc_tieu_day_hoc||[]).map(mt=>({mt,data:S.goal[mt.ma]})).filter(x=>x.data&&x.data.seen>0)}
+function storyFeedback(kind){const a=DATA&&DATA.cot_truyen&&DATA.cot_truyen.phan_hoi&&DATA.cot_truyen.phan_hoi[kind]||[];if(!a.length)return '';return `<span class="story-response ${kind==='dung'?'good':'bad'}" role="status">${esc(a[rnd(0,a.length-1)])}</span>`}
 
 function ansMCQ(i){
   const c=S.cur;if(!c||c.done)return;
@@ -491,7 +500,7 @@ function ansMCQ(i){
     const note=recordScore(false,1);
     const cm=commonMistake(S.m);
     const rightTxt=c.opts.find(o=>o.ok).txt;
-    $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng. Đáp án đúng là: ${esc(rightTxt)}.</b><br>${esc(c.q.goi_y_khi_sai||'')} ${esc(c.q.giai_thich_dung||'')}${cm?`<br><i>Lưu ý: ${esc(cm)}</i>`:''}${note}<div class="src">${esc(srcLine(c.q.nguon))}</div></div><button class="b" onclick="nextQ()">${S.q>=NQ[S.m]?'Xem kết quả màn':'Câu tiếp theo'}</button>`;
+    $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng. Đáp án đúng là: ${esc(rightTxt)}.</b><br>${c.badLine||''} ${esc(c.q.goi_y_khi_sai||'')} ${esc(c.q.giai_thich_dung||'')}${cm?`<br><i>Lưu ý: ${esc(cm)}</i>`:''}${note}<div class="src">${esc(srcLine(c.q.nguon))}</div></div><button class="b" onclick="nextQ()">${S.q>=NQ[S.m]?'Xem kết quả màn':'Câu tiếp theo'}</button>`;
   }
   hud();
 }
@@ -540,10 +549,10 @@ function placeM4(gid){
       const note=recordScore(false,c.att);
       const gObj=SCREENS[3].data.cac_giai_doan.find(x=>x.id===right);
       renderM4();
-      $('#fb').innerHTML=`<div class="fb no"><b>Hết 5 lần thử. Đáp án đúng là ${esc(right)} – ${esc(gObj?gObj.ten:'')}.</b><br>${esc(c.card.giai_thich||'')}${note}<div class="src">${esc(srcLine(c.card.nguon))}</div></div><button class="b" onclick="nextQ()">${S.q>=NQ[S.m]?'Xem kết quả màn':'Thẻ tiếp theo'}</button>`;
+      $('#fb').innerHTML=`<div class="fb no"><b>Hết 5 lần thử. Đáp án đúng là ${esc(right)} – ${esc(gObj?gObj.ten:'')}.</b><br>${c.badLine||''} ${esc(c.card.giai_thich||'')}${note}<div class="src">${esc(srcLine(c.card.nguon))}</div></div><button class="b" onclick="nextQ()">${S.q>=NQ[S.m]?'Xem kết quả màn':'Thẻ tiếp theo'}</button>`;
       hud();
     }else{
-      $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng (lần thử ${c.att}/5).</b> ${esc(cm)} Hãy chọn giai đoạn khác.</div>`;
+      $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng (lần thử ${c.att}/5).</b> ${c.badLine||''} ${esc(cm)} Hãy chọn giai đoạn khác.</div>`;
     }
   }
 }
@@ -562,7 +571,7 @@ function ansM5(i){
     recordError();
     const note=recordScore(false,1);
     const rightTxt=c.opts.find(o=>o.ok).txt;
-    $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng. Đáp án đúng là: ${esc(rightTxt)}.</b><br>${esc(commonMistake(4))}${note}<div class="src">${esc(srcLine(c.item.tl.nguon))}</div></div><button class="b" onclick="nextQ()">${S.q>=NQ[S.m]?'Xem kết quả màn':'Câu tiếp theo'}</button>`;
+    $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng. Đáp án đúng là: ${esc(rightTxt)}.</b><br>${c.badLine||''} ${esc(commonMistake(4))}${note}<div class="src">${esc(srcLine(c.item.tl.nguon))}</div></div><button class="b" onclick="nextQ()">${S.q>=NQ[S.m]?'Xem kết quả màn':'Câu tiếp theo'}</button>`;
   }
   hud();
 }
@@ -635,10 +644,10 @@ function pickZone(vid){
       S.m6.slotsDone[c.idx]=c.target.ten;
       const note=recordScore(false,c.att);
       renderM6Zone();
-      $('#fb').innerHTML=`<div class="fb no"><b>Hết 5 lần thử. Đáp án đúng là: ${esc(c.target.ten)}.</b><br>${esc(c.target.mo_ta)} (Đã điền vị trí vào sơ đồ phía trên.)${note}<div class="src">${esc(srcLine(c.target.nguon))}</div></div><button class="b" onclick="nextQ()">Tiếp tục</button>`;
+      $('#fb').innerHTML=`<div class="fb no"><b>Hết 5 lần thử. Đáp án đúng là: ${esc(c.target.ten)}.</b><br>${c.badLine||''} ${esc(c.target.mo_ta)} (Đã điền vị trí vào sơ đồ phía trên.)${note}<div class="src">${esc(srcLine(c.target.nguon))}</div></div><button class="b" onclick="nextQ()">Tiếp tục</button>`;
       hud();
     }else{
-      $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng (lần thử ${c.att}/5).</b> ${esc(commonMistake(5))} Hãy chọn lại.</div>`;
+      $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng (lần thử ${c.att}/5).</b> ${c.badLine||''} ${esc(commonMistake(5))} Hãy chọn lại.</div>`;
     }
   }
 }
@@ -677,26 +686,29 @@ function chkConv(){
       c.done=true;
       const note=recordScore(false,c.att);
       $('#km').disabled=true;
-      $('#fb').innerHTML=`<div class="fb no"><b>Hết 5 lần thử. Đáp án đúng là: ${esc(String(c.conv.dap_an_km).replace('.',','))} km.</b><br>Cách tính: ${esc(c.conv.cach_tinh)}. (Vùng tương ứng được tô vàng trên sơ đồ phía trên.)${note}<div class="src">${esc(srcLine(SCREENS[5].data.quy_doi.nguon))}</div></div><button class="b" onclick="nextQ()">${S.q>=NQ[S.m]?'Xem kết quả màn':'Bài tiếp theo'}</button>`;
+      $('#fb').innerHTML=`<div class="fb no"><b>Hết 5 lần thử. Đáp án đúng là: ${esc(String(c.conv.dap_an_km).replace('.',','))} km.</b><br>${c.badLine||''} Cách tính: ${esc(c.conv.cach_tinh)}. (Vùng tương ứng được tô vàng trên sơ đồ phía trên.)${note}<div class="src">${esc(srcLine(SCREENS[5].data.quy_doi.nguon))}</div></div><button class="b" onclick="nextQ()">${S.q>=NQ[S.m]?'Xem kết quả màn':'Bài tiếp theo'}</button>`;
       hud();
     }else{
-      $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng (lần thử ${c.att}/5).</b> Gợi ý: áp dụng quy ước ${esc(SCREENS[5].data.quy_doi.don_vi)}, rồi chia 1 000 để đổi từ mét sang km.</div>`;
+      $('#fb').innerHTML=`<div class="fb no"><b>Chưa đúng (lần thử ${c.att}/5).</b> ${c.badLine||''} Gợi ý: áp dụng quy ước ${esc(SCREENS[5].data.quy_doi.don_vi)}, rồi chia 1 000 để đổi từ mét sang km.</div>`;
     }
   }
 }
 
 function sum(){
-  const tot=NQ[S.m]||1,r=S.tokm/tot,s=r>=0.8?'⭐⭐⭐':r>=0.6?'⭐⭐':'⭐';
+  const tot=NQ[S.m]||1,r=S.tokm/tot,stars=r>=0.8?3:r>=0.6?2:1,s='⭐'.repeat(stars);
   S.tokm=0;S.res[S.m]=s;
+  S.badges[S.m]=stars>=2;
   if(S.m===5)return endScr();
   app.innerHTML=`<div class="c">
     <h2>${esc(MS[S.m][0])} – hoàn thành <span class="sc-b">${s}</span></h2>
     <p>Tổng điểm hiện tại: <b class="sc-b">${S.sc}</b>. Đúng ngay lần đầu: ${S.ok}/${tot}.</p>
+    ${S.badges[S.m]?`<div class="fb ok">${badgeGraphic(CH[S.m],true)} <b>Đã nhận huy hiệu: ${esc(CH[S.m].huy_hieu)}</b></div>`:'<p class="m">Cần đạt ít nhất 2 sao để nhận huy hiệu chặng này.</p>'}
     ${S.m===2?'<p>🎉 Bạn đã hoàn thành Tầng 1 (Ôn tập). Tầng 2 (Khám phá) đã sẵn sàng!</p>':''}
     <button class="b" onclick="nextM()">Sang màn tiếp theo</button>
   </div>`;
   hud();
 }
+function badgeGraphic(ch,earned){return `<svg viewBox="0 0 48 54" role="img" aria-label="${esc(earned?'Đã nhận':'Chưa nhận')}: ${esc(ch&&ch.huy_hieu||'Huy hiệu')}"><path d="M24 3 43 10v15c0 12-8 20-19 26C13 45 5 37 5 25V10Z" fill="${earned?'var(--pri)':'#8795a1'}" stroke="${earned?'#1864ab':'#687782'}" stroke-width="2"/><path d="m24 13 3.3 6.8 7.5 1.1-5.4 5.2 1.3 7.4-6.7-3.5-6.7 3.5 1.3-7.4-5.4-5.2 7.5-1.1Z" fill="#fff"/></svg>`}
 function endScr(){
   UNL=true;
   const T=S.sc,rk=T>=380?'Thuyền trưởng':T>=260?'Hoa tiêu':'Thuỷ thủ tập sự';
@@ -704,11 +716,14 @@ function endScr(){
   app.innerHTML=`<div class="c" style="text-align:center;position:relative;overflow:hidden">
     <div class="cf">${cf}</div>
     <h1>🎓 Chúc mừng!</h1>
-    <p>Bạn đã hoàn thành cả 6 màn của <b>${esc(DATA.meta.ten_game)}</b>.</p>
+    <p>${esc(DATA.cot_truyen.ket_thuc||'')}</p>
+    <p>Bạn đã hoàn thành cả 6 chặng của <b>${esc(DATA.meta.ten_game)}</b>.</p>
     <input placeholder="Nhập tên của bạn" value="${esc(PL.name)}" oninput="PL.name=this.value;$('#cn').textContent=this.value||'Bạn'">
     <h2 style="margin-top:12px"><span id="cn">${esc(PL.name)||'Bạn'}</span> đạt danh hiệu</h2>
     <h1 style="color:var(--pri)">${rk}</h1>
     <p>Tổng điểm: <b class="sc-b">${T}</b></p>
+    <h2>Bộ sưu tập huy hiệu · ${(S.badges||[]).filter(Boolean).length}/${CH.length}</h2>
+    <div class="badge-list">${CH.map((c,i)=>`<div class="badge-item ${S.badges[i]?'earned':'unearned'}">${badgeGraphic(c,!!S.badges[i])}<strong>${esc(c.huy_hieu)}</strong><span>${S.badges[i]?'Đã nhận':'Chưa nhận'}</span></div>`).join('')}</div>
     <table>
       <tr><th>Màn</th><th>Tên màn</th><th>Sao</th><th>Điểm</th></tr>
       ${MS.map((m,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${esc(m[0])}</td><td class="sc-b">${S.res[i]||'—'}</td><td>${S.ms[i]}</td></tr>`).join('')}

@@ -129,6 +129,7 @@ const rows=()=>Object.values(ST).map(d=>{
     q:+d.q||0,
     nq:+d.nq||0,
     sc:+d.sc||0,
+    hh:+d.hh||0,
     done:r.slice(0,6).filter(x=>x>0).length,
     st:r.slice(0,6).reduce((a,x)=>a+(+x||0),0),
     on:(Date.now()+off-(+d.t||0))<45000,
@@ -139,7 +140,7 @@ function rt(){
   if(!$('#tb'))return;
   const R=rows(),n=R.filter(x=>x.on).length;
   $('#sm').textContent=`${R.length} học sinh · ${n} đang trực tuyến · điểm trung bình ${R.length?Math.round(R.reduce((a,x)=>a+x.sc,0)/R.length):0}`;
-  $('#tb').innerHTML=R.length?`<table><tr><th>Tên</th><th>Tiến độ</th><th>Đang ở</th><th>Sao</th><th>Điểm</th><th>Hay sai</th></tr>${R.map(x=>`<tr><td><span class="dot" style="background:${x.on?'var(--ok)':'var(--mut)'}"></span>${esc(x.n)}</td><td><div class="bar"><i style="width:${Math.min(100,x.done/6*100)}%"></i></div>${x.done}/6 màn</td><td>Màn ${x.m+1}${x.nq?` · câu ${x.q}/${x.nq}`:''}</td><td class="star">${x.st} ★</td><td><b>${x.sc}</b></td><td class="m">${esc(x.er.slice(0,2).map(e=>e[0]+' ('+e[1]+')').join(', '))}</td></tr>`).join('')}</table>`:'<p class="m">Chưa có học sinh nào vào lớp.</p>';
+  $('#tb').innerHTML=R.length?`<table><tr><th>Tên</th><th>Tiến độ</th><th>Đang ở</th><th>Sao</th><th>Điểm</th><th>Huy hiệu</th><th>Hay sai</th></tr>${R.map(x=>`<tr><td><span class="dot" style="background:${x.on?'var(--ok)':'var(--mut)'}"></span>${esc(x.n)}</td><td><div class="bar"><i style="width:${Math.min(100,x.done/6*100)}%"></i></div>${x.done}/6 màn</td><td>Màn ${x.m+1}${x.nq?` · câu ${x.q}/${x.nq}`:''}</td><td class="star">${x.st} ★</td><td><b>${x.sc}</b></td><td>${x.hh}/6</td><td class="m">${esc(x.er.slice(0,2).map(e=>e[0]+' ('+e[1]+')').join(', '))}</td></tr>`).join('')}</table>`:'<p class="m">Chưa có học sinh nào vào lớp.</p>';
   const E={};
   R.forEach(x=>x.er.forEach(([k,v])=>E[k]=(E[k]||0)+v));
   $('#er').innerHTML=Object.entries(E).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="r"><span>${esc(k)}</span><b>${v}</b></div>`).join('')||'<p class="m">Chưa có lỗi nào.</p>';
@@ -151,7 +152,7 @@ function csv(){
   const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
   const Q={};Object.values(ST).forEach(d=>Object.entries(d.qerr||{}).forEach(([id,count])=>{const n=Number(count)||0;if(!n)return;if(!Q[id])Q[id]={total:0,students:0};Q[id].total+=n;Q[id].students++}));
   const top=Object.entries(Q).sort((a,b)=>b[1].total-a[1].total).slice(0,10);
-  const t='\ufeffTên,Màn hiện tại,Màn đã xong,Sao,Điểm,Nội dung hay sai\n'+rows().map(x=>[q(x.n),x.m+1,x.done,x.st,x.sc,q(x.er.slice(0,3).map(e=>e[0]+' ('+e[1]+')').join('; '))].join(',')).join('\n')+'\n\nCâu học sinh sai nhiều nhất\nMã câu,Nội dung,Mục tiêu,Tổng lượt sai,Số học sinh sai,Giải thích đúng\n'+top.map(([id,x])=>{const z=QCAT[id]||{};return [q(id),q(z.text||''),q(z.mt||''),x.total,x.students,q(z.explain||'')].join(',')}).join('\n');
+  const t='\ufeffTên,Màn hiện tại,Màn đã xong,Sao,Điểm,Huy hiệu,Nội dung hay sai\n'+rows().map(x=>[q(x.n),x.m+1,x.done,x.st,x.sc,x.hh,q(x.er.slice(0,3).map(e=>e[0]+' ('+e[1]+')').join('; '))].join(',')).join('\n')+'\n\nCâu học sinh sai nhiều nhất\nMã câu,Nội dung,Mục tiêu,Tổng lượt sai,Số học sinh sai,Giải thích đúng\n'+top.map(([id,x])=>{const z=QCAT[id]||{};return [q(id),q(z.text||''),q(z.mt||''),x.total,x.students,q(z.explain||'')].join(',')}).join('\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));
   a.download='ket-qua-'+code+'.csv';

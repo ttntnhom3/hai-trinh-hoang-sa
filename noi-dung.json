@@ -2,7 +2,7 @@
   "meta": {
     "ten_game": "Hải trình và tư liệu lịch sử Hoàng Sa, Trường Sa",
     "doi_tuong": "Học sinh lớp 8, môn Lịch sử và Địa lí",
-    "pham_vi_noi_dung": "Chương 4 (Bài 11, các trang đã đọc 145–150) và Chủ đề chung 2 (trang 164–170) của sách giáo khoa Lịch sử và Địa lí 8, bộ Kết nối tri thức với cuộc sống",
+    "pham_vi_noi_dung": "Chương 4 (Bài 11, các trang đã đọc 145–150) và Chủ đề chung 2 (trang 164–170, phần môi trường tài nguyên ở trang 165–166) của SGK Lịch sử và Địa lí 8, bộ Kết nối tri thức với cuộc sống",
     "quy_tac": [
       "Chỉ dùng nội dung trong file này; không tự bịa hay bổ sung sự kiện, năm, địa danh, số liệu.",
       "Mỗi câu hỏi hiển thị nguồn: tên sách và số trang.",
@@ -49,7 +49,10 @@
           "nguon": {
             "id": "S1",
             "trang": "145"
-          }
+          },
+          "mt": [
+            "MT1"
+          ]
         },
         {
           "id": "A2",
@@ -67,7 +70,10 @@
           "nguon": {
             "id": "S1",
             "trang": "145"
-          }
+          },
+          "mt": [
+            "MT1"
+          ]
         },
         {
           "id": "A3",
@@ -85,7 +91,11 @@
           "nguon": {
             "id": "S1",
             "trang": "145"
-          }
+          },
+          "mt": [
+            "MT1"
+          ],
+          "hinh": "hinh-11-1-ban-do-bien-dong.png"
         },
         {
           "id": "A4",
@@ -103,7 +113,10 @@
           "nguon": {
             "id": "S1",
             "trang": "146"
-          }
+          },
+          "mt": [
+            "MT4"
+          ]
         },
         {
           "id": "A5",
@@ -121,7 +134,10 @@
           "nguon": {
             "id": "S1",
             "trang": "146"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "A6",
@@ -139,7 +155,11 @@
           "nguon": {
             "id": "S1",
             "trang": "164"
-          }
+          },
+          "mt": [
+            "MT4"
+          ],
+          "hinh": "hinh-11-1-ban-do-bien-dong.png"
         }
       ]
     },
@@ -162,7 +182,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "B2",
@@ -180,7 +203,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "B3",
@@ -198,7 +224,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "B4",
@@ -216,7 +245,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "B5",
@@ -234,7 +266,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "B6",
@@ -252,7 +287,10 @@
           "nguon": {
             "id": "S1",
             "trang": "147"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "B7",
@@ -270,12 +308,15 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         }
       ]
     },
     "man_3_phap_li_va_hiep_dinh": {
-      "tieu_de": "Hải trình 3: Căn cứ pháp lí và các hiệp định",
+      "tieu_de": "Hải trình 3: Căn cứ pháp lí, tài nguyên và thách thức",
       "cau_hoi": [
         {
           "id": "C1",
@@ -293,7 +334,11 @@
           "nguon": {
             "id": "S1",
             "trang": "147"
-          }
+          },
+          "mt": [
+            "MT2"
+          ],
+          "hinh": "hinh-11-3-duong-co-so.png"
         },
         {
           "id": "C2",
@@ -311,7 +356,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "C3",
@@ -329,7 +377,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "C4",
@@ -347,7 +398,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "C5",
@@ -365,7 +419,10 @@
           "nguon": {
             "id": "S1",
             "trang": "167"
-          }
+          },
+          "mt": [
+            "MT5"
+          ]
         },
         {
           "id": "C6",
@@ -383,7 +440,10 @@
           "nguon": {
             "id": "S1",
             "trang": "167"
-          }
+          },
+          "mt": [
+            "MT5"
+          ]
         },
         {
           "id": "C7",
@@ -401,7 +461,10 @@
           "nguon": {
             "id": "S1",
             "trang": "167"
-          }
+          },
+          "mt": [
+            "MT5"
+          ]
         },
         {
           "id": "C8",
@@ -419,6 +482,93 @@
           "nguon": {
             "id": "S1",
             "trang": "167"
+          },
+          "mt": [
+            "MT5"
+          ]
+        },
+        {
+          "id": "D1",
+          "muc_do": 1,
+          "mt": [
+            "MT5"
+          ],
+          "hoi": "Theo sách giáo khoa, nhìn chung chất lượng môi trường nước biển (ven bờ và xa bờ) ở nước ta như thế nào?",
+          "lua_chon": [
+            "Còn khá tốt, hầu hết các chỉ số đặc trưng nằm trong giới hạn cho phép",
+            "Ô nhiễm nặng trên toàn bộ vùng biển",
+            "Chỉ tốt ở vùng ven bờ",
+            "Không có số liệu để đánh giá"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Sách nêu chất lượng môi trường nước biển nhìn chung còn khá tốt, hầu hết các chỉ số đặc trưng nằm trong giới hạn cho phép của Tiêu chuẩn môi trường Việt Nam hiện hành.",
+          "goi_y_khi_sai": "Sách cũng nói chất lượng môi trường biển đảo có xu hướng suy thoái, nhưng nhìn chung vẫn còn khá tốt.",
+          "nguon": {
+            "id": "S1",
+            "trang": "165"
+          }
+        },
+        {
+          "id": "D2",
+          "muc_do": 2,
+          "mt": [
+            "MT5"
+          ],
+          "hoi": "Hai hệ sinh thái biển đặc biệt đa dạng được sách nêu là gì?",
+          "lua_chon": [
+            "Hệ sinh thái rừng ngập mặn và hệ sinh thái rạn san hô",
+            "Hệ sinh thái rừng thông và đồng cỏ",
+            "Hệ sinh thái hoang mạc và thảo nguyên",
+            "Hệ sinh thái sông băng và rừng lá kim"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Các hệ sinh thái biển rất đa dạng, đặc biệt là hệ sinh thái rừng ngập mặn và hệ sinh thái rạn san hô.",
+          "goi_y_khi_sai": "Hãy đọc lại mục 2a về đặc điểm môi trường vùng biển đảo.",
+          "nguon": {
+            "id": "S1",
+            "trang": "165"
+          }
+        },
+        {
+          "id": "D3",
+          "muc_do": 2,
+          "mt": [
+            "MT5"
+          ],
+          "hoi": "Theo sách, hằng năm trên vùng biển Việt Nam có thể khai thác khoảng bao nhiêu cá?",
+          "lua_chon": [
+            "Khoảng 1,6 đến 1,7 triệu tấn",
+            "Khoảng 16 đến 17 nghìn tấn",
+            "Khoảng 160 đến 170 nghìn tấn",
+            "Khoảng 16 đến 17 triệu tấn"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Hằng năm có thể khai thác 1,6 đến 1,7 triệu tấn cá, 60 đến 70 nghìn tấn tôm, 30 đến 40 nghìn tấn mực.",
+          "goi_y_khi_sai": "Hãy kiểm tra lại đơn vị (triệu tấn hay nghìn tấn) ở mục 2b.",
+          "nguon": {
+            "id": "S1",
+            "trang": "165"
+          }
+        },
+        {
+          "id": "D4",
+          "muc_do": 3,
+          "mt": [
+            "MT5"
+          ],
+          "hoi": "Khó khăn nào sau đây được sách nêu đối với phát triển kinh tế ở vùng biển đảo?",
+          "lua_chon": [
+            "Cơ sở hạ tầng các vùng biển và hải đảo nhìn chung còn chưa đầy đủ và đồng bộ",
+            "Vùng biển hoàn toàn không có tài nguyên thuỷ sản",
+            "Vị trí không gần các tuyến hàng hải quốc tế",
+            "Không có tiềm năng phát triển du lịch biển"
+          ],
+          "dap_an": 0,
+          "giai_thich_dung": "Sách nêu khó khăn là thiên tai (đặc biệt là bão) và cơ sở hạ tầng các vùng biển, hải đảo còn chưa đầy đủ, đồng bộ, không tương xứng với tiềm năng.",
+          "goi_y_khi_sai": "Các phương án còn lại mâu thuẫn với phần thuận lợi trong sách (tài nguyên phong phú, gần tuyến hàng hải quốc tế, tiềm năng du lịch biển).",
+          "nguon": {
+            "id": "S1",
+            "trang": "166"
           }
         }
       ]
@@ -474,7 +624,10 @@
             "id": "S1",
             "trang": "167"
           },
-          "giai_thich": "Đây là bằng chứng khảo cổ học về cư dân ven biển thời tiền sử."
+          "giai_thich": "Đây là bằng chứng khảo cổ học về cư dân ven biển thời tiền sử.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T2",
@@ -484,7 +637,10 @@
             "id": "S1",
             "trang": "168"
           },
-          "giai_thich": "Sách nêu đây là bằng chứng cho thấy cư dân sớm gắn bó với biển, trong thời kì ra đời các nhà nước đầu tiên."
+          "giai_thich": "Sách nêu đây là bằng chứng cho thấy cư dân sớm gắn bó với biển, trong thời kì ra đời các nhà nước đầu tiên.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T3",
@@ -494,7 +650,10 @@
             "id": "S1",
             "trang": "168"
           },
-          "giai_thich": "Nội dung này thuộc giai đoạn từ thế kỉ VII TCN đến thế kỉ X trong sách."
+          "giai_thich": "Nội dung này thuộc giai đoạn từ thế kỉ VII TCN đến thế kỉ X trong sách.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T4",
@@ -504,7 +663,10 @@
             "id": "S1",
             "trang": "168"
           },
-          "giai_thich": "Sách đặt nội dung này ở giai đoạn thế kỉ XI – XIV, thuộc giai đoạn thế kỉ X – XV."
+          "giai_thich": "Sách đặt nội dung này ở giai đoạn thế kỉ XI – XIV, thuộc giai đoạn thế kỉ X – XV.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T5",
@@ -514,7 +676,10 @@
             "id": "S1",
             "trang": "168"
           },
-          "giai_thich": "Sách nêu ở thế kỉ XV, thuộc giai đoạn thế kỉ X – XV."
+          "giai_thich": "Sách nêu ở thế kỉ XV, thuộc giai đoạn thế kỉ X – XV.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T6",
@@ -524,7 +689,10 @@
             "id": "S1",
             "trang": "169"
           },
-          "giai_thich": "Tư liệu 1 trong sách (theo Nguyễn Quang Ngọc (Chủ biên), Vùng đất Nam Bộ, Tập IV, 2019, tr. 144)."
+          "giai_thich": "Tư liệu 1 trong sách (theo Nguyễn Quang Ngọc (Chủ biên), Vùng đất Nam Bộ, Tập IV, 2019, tr. 144).",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T7",
@@ -534,7 +702,10 @@
             "id": "S1",
             "trang": "169"
           },
-          "giai_thich": "Sách nêu hoạt động này của các chúa Nguyễn."
+          "giai_thich": "Sách nêu hoạt động này của các chúa Nguyễn.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T8",
@@ -544,7 +715,10 @@
             "id": "S1",
             "trang": "169"
           },
-          "giai_thich": "Tư liệu 2 trong sách (theo Bộ Ngoại giao, Chủ quyền của Việt Nam đối với hai quần đảo Hoàng Sa và Trường Sa, 2013, tr. 8). Khi đưa vào game nên dùng đúng nguyên văn trong sách, có dẫn nguồn."
+          "giai_thich": "Tư liệu 2 trong sách (theo Bộ Ngoại giao, Chủ quyền của Việt Nam đối với hai quần đảo Hoàng Sa và Trường Sa, 2013, tr. 8). Khi đưa vào game nên dùng đúng nguyên văn trong sách, có dẫn nguồn.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T9",
@@ -554,7 +728,10 @@
             "id": "S1",
             "trang": "170"
           },
-          "giai_thich": "Sách nêu hoạt động này trong giai đoạn từ năm 1802 đến năm 1884."
+          "giai_thich": "Sách nêu hoạt động này trong giai đoạn từ năm 1802 đến năm 1884.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T10",
@@ -564,7 +741,10 @@
             "id": "S1",
             "trang": "170"
           },
-          "giai_thich": "Hình 2.4 trong sách."
+          "giai_thich": "Hình 2.4 trong sách.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T11",
@@ -574,7 +754,10 @@
             "id": "S1",
             "trang": "170"
           },
-          "giai_thich": "Sách nêu ở giai đoạn từ năm 1884 đến năm 1945."
+          "giai_thich": "Sách nêu ở giai đoạn từ năm 1884 đến năm 1945.",
+          "mt": [
+            "MT6"
+          ]
         },
         {
           "id": "T12",
@@ -584,7 +767,10 @@
             "id": "S1",
             "trang": "170"
           },
-          "giai_thich": "Sách nêu ở giai đoạn từ năm 1945 đến nay."
+          "giai_thich": "Sách nêu ở giai đoạn từ năm 1945 đến nay.",
+          "mt": [
+            "MT6"
+          ]
         }
       ]
     },
@@ -635,6 +821,9 @@
               ],
               "dap_an": 0
             }
+          ],
+          "mt": [
+            "MT6"
           ]
         },
         {
@@ -692,6 +881,9 @@
               ],
               "dap_an": 0
             }
+          ],
+          "mt": [
+            "MT6"
           ]
         },
         {
@@ -727,7 +919,11 @@
               ],
               "dap_an": 0
             }
-          ]
+          ],
+          "mt": [
+            "MT6"
+          ],
+          "hinh": "hinh-2-4-moc-ban.jpg"
         }
       ]
     },
@@ -743,7 +939,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "V2",
@@ -754,7 +953,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "V3",
@@ -765,7 +967,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "V4",
@@ -776,7 +981,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         },
         {
           "id": "V5",
@@ -786,7 +994,10 @@
           "nguon": {
             "id": "S1",
             "trang": "149"
-          }
+          },
+          "mt": [
+            "MT2"
+          ]
         }
       ],
       "quy_doi": {
@@ -812,7 +1023,10 @@
             "cach_tinh": "200 × 1 852 m = 370 400 m = 370,4 km"
           }
         ],
-        "ghi_chu": "Các phép tính do nhóm tự tính từ số liệu 1 hải lí = 1 852 m ở trang 147, không có sẵn trong sách; nên kiểm tra lại bằng máy tính."
+        "ghi_chu": "Các phép tính do nhóm tự tính từ số liệu 1 hải lí = 1 852 m ở trang 147, không có sẵn trong sách; nên kiểm tra lại bằng máy tính.",
+        "mt": [
+          "MT2"
+        ]
       },
       "ghi_chu_ve_so_do": "Vẽ sơ đồ mặt cắt bằng SVG theo mô tả ở trang 147 (Hình 11.2): đất liền, đường cơ sở, nội thủy, lãnh hải 12 hải lí, vùng tiếp giáp lãnh hải 12 hải lí, vùng đặc quyền kinh tế 200 hải lí, thềm lục địa. Đây là sơ đồ mặt cắt, không phải bản đồ lãnh thổ."
     }
@@ -824,7 +1038,164 @@
     "nham_phap_li": "Công ước Liên hợp quốc về Luật Biển 1982 là cơ sở pháp lí quốc tế; Luật Biển Việt Nam 2012 và Luật Biên giới quốc gia 2003 là luật của Việt Nam (trang 167)."
   },
   "chua_co_trong_file_nay": [
-    "Bài 11 mục đặc điểm tự nhiên vùng biển đảo (trang 150–153) và Bài 12 (trang 154–156) chưa được đọc nên chưa có trong file.",
-    "Bảng tổng kết ở hoạt động Luyện tập trang 170 (cột Biểu hiện/Bằng chứng và Ý nghĩa) do sách để học sinh tự điền, nhóm tự soạn nếu cần và phải ghi rõ."
-  ]
+    "Bài 11 mục đặc điểm tự nhiên vùng biển đảo (trang 150–153) và Bài 12 (trang 154–156) chưa được đọc nên mục tiêu MT3 chưa có câu hỏi.",
+    "Bảng tổng kết ở hoạt động Luyện tập trang 170 do sách để học sinh tự điền, nhóm tự soạn nếu cần và phải ghi rõ."
+  ],
+  "muc_tieu_day_hoc": [
+    {
+      "ma": "MT1",
+      "noi_dung": "Xác định được trên bản đồ phạm vi Biển Đông, các nước và vùng lãnh thổ có chung Biển Đông với Việt Nam.",
+      "nguon": {
+        "id": "S1",
+        "trang": "145"
+      }
+    },
+    {
+      "ma": "MT2",
+      "noi_dung": "Xác định được trên bản đồ các mốc xác định đường cơ sở, đường phân chia vịnh Bắc Bộ giữa Việt Nam và Trung Quốc; trình bày được khái niệm vùng nội thuỷ, lãnh hải, tiếp giáp lãnh hải, vùng đặc quyền kinh tế, thềm lục địa của Việt Nam (theo Luật Biển Việt Nam).",
+      "nguon": {
+        "id": "S1",
+        "trang": "145"
+      }
+    },
+    {
+      "ma": "MT3",
+      "noi_dung": "Trình bày được đặc điểm tự nhiên vùng biển đảo Việt Nam.",
+      "nguon": {
+        "id": "S1",
+        "trang": "145"
+      },
+      "ghi_chu": "CHƯA có câu hỏi (cần bổ sung từ Bài 11 mục 3, trang 150 đến 153)."
+    },
+    {
+      "ma": "MT4",
+      "noi_dung": "Xác định được vị trí, phạm vi của vùng biển và hải đảo Việt Nam (theo Luật Biển Việt Nam).",
+      "nguon": {
+        "id": "S1",
+        "trang": "164"
+      }
+    },
+    {
+      "ma": "MT5",
+      "noi_dung": "Trình bày được những nét chính về môi trường, tài nguyên thiên nhiên; phân tích được những thuận lợi và khó khăn đối với phát triển kinh tế và bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông.",
+      "nguon": {
+        "id": "S1",
+        "trang": "164"
+      }
+    },
+    {
+      "ma": "MT6",
+      "noi_dung": "Trình bày được quá trình xác lập chủ quyền biển đảo của Việt Nam trong lịch sử.",
+      "nguon": {
+        "id": "S1",
+        "trang": "164"
+      }
+    }
+  ],
+  "muc_tieu_day_hoc_ghi_chu": "Các mục tiêu lấy từ phần 'Học xong bài này, em sẽ' của SGK Lịch sử và Địa lí 8 (trang 145 và 164). Nhóm cần đối chiếu thêm với yêu cầu cần đạt trong Chương trình giáo dục phổ thông môn Lịch sử và Địa lí (Thông tư 32/2018, đã sửa đổi bởi Thông tư 17/2025) trước khi ghi vào báo cáo.",
+  "anh": {
+    "hinh-11-1-ban-do-bien-dong.png": "Nguồn: Lịch sử và Địa lí 8 (Kết nối tri thức), Hình 11.1, trang 146.",
+    "hinh-11-3-duong-co-so.png": "Nguồn: Lịch sử và Địa lí 8 (Kết nối tri thức), Hình 11.3, trang 148.",
+    "hinh-2-3-tuong-dai-ly-son.jpg": "Nguồn: Lịch sử và Địa lí 8 (Kết nối tri thức), Hình 2.3, trang 169.",
+    "hinh-2-4-moc-ban.jpg": "Nguồn: Lịch sử và Địa lí 8 (Kết nối tri thức), Hình 2.4, trang 170."
+  },
+  "cot_truyen": {
+    "ghi_chu": "Cốt truyện là khung trò chơi, KHÔNG chứa sự kiện lịch sử mới. Mọi kiến thức vẫn lấy từ ngân hàng câu hỏi có nguồn.",
+    "mo_dau": "Em là một hoa tiêu trẻ trên hải trình tìm hiểu vùng biển và quần đảo của Tổ quốc. Ở mỗi chặng, em vượt qua thử thách kiến thức để mở chặng tiếp theo và nhận huy hiệu.",
+    "chang": [
+      {
+        "id": "CH1",
+        "ten": "Ra khơi: Biển Đông",
+        "man": "man_1_bien_dong_va_vung_bien_viet_nam",
+        "huy_hieu": "Hoa tiêu Biển Đông"
+      },
+      {
+        "id": "CH2",
+        "ten": "Đọc hải đồ: Các vùng biển",
+        "man": "man_2_cac_vung_bien",
+        "huy_hieu": "Người đọc hải đồ"
+      },
+      {
+        "id": "CH3",
+        "ten": "Luật, hiệp định và thách thức",
+        "man": "man_3_phap_li_va_hiep_dinh",
+        "huy_hieu": "Người giữ luật biển"
+      },
+      {
+        "id": "CH4",
+        "ten": "Dòng thời gian xác lập chủ quyền",
+        "man": "man_4_hanh_trinh_lich_su",
+        "huy_hieu": "Người lần theo lịch sử"
+      },
+      {
+        "id": "CH5",
+        "ten": "Giải mã tư liệu",
+        "man": "man_5_giai_ma_tu_lieu",
+        "huy_hieu": "Nhà giải mã tư liệu"
+      },
+      {
+        "id": "CH6",
+        "ten": "Sơ đồ các vùng biển",
+        "man": "man_6_cac_vung_bien",
+        "huy_hieu": "Người đọc sơ đồ vùng biển"
+      }
+    ],
+    "phan_hoi": {
+      "dung": [
+        "Chính xác! Thuyền tiến thêm một đoạn.",
+        "Đúng rồi, em đang đi đúng hướng.",
+        "Làm tốt lắm!"
+      ],
+      "sai": [
+        "Chưa đúng. Đọc lời giải thích để chỉnh lại hướng đi nhé.",
+        "Gần đúng rồi, xem lại nguồn sách giáo khoa nhé."
+      ]
+    },
+    "ket_thuc": "Em đã hoàn thành hải trình. Xem huy hiệu và kết quả của em."
+  },
+  "huong_dan_giao_vien": {
+    "tieu_de": "Hướng dẫn cho giáo viên",
+    "muc_dich": "Trò chơi dùng để luyện tập và củng cố (tầng 1), và khám phá tư liệu có hướng dẫn (tầng 2) sau khi học sinh đã học nội dung về biển đảo Việt Nam trong sách Lịch sử và Địa lí 8 (Kết nối tri thức). Trò chơi không thay thế bài giảng của giáo viên.",
+    "nguoi_su_dung": "Giáo viên Lịch sử và Địa lí lớp 8 (hoặc nhóm giáo viên liên môn Lịch sử và Địa lí).",
+    "pham_vi_noi_dung": "Chương 4 (Bài 11, các nội dung đã đưa vào: trang 145 đến 150) và Chủ đề chung 2 (trang 164 đến 170). Một số nội dung của Bài 11 mục đặc điểm tự nhiên và Bài 12 chưa có câu hỏi.",
+    "kich_ban": [
+      {
+        "giai_doan": "Khởi động",
+        "thoi_gian_goi_y": "5 phút",
+        "hoat_dong": "Giáo viên đặt vấn đề bằng hình ảnh hoặc câu hỏi mở (ví dụ chiếu Hình 11.1 trong sách), khảo sát nhanh kiến thức ban đầu."
+      },
+      {
+        "giai_doan": "Khám phá",
+        "thoi_gian_goi_y": "10 phút",
+        "hoat_dong": "Học sinh đọc tư liệu và nội dung sách giáo khoa về quá trình xác lập chủ quyền; giáo viên hướng dẫn cách đọc tư liệu."
+      },
+      {
+        "giai_doan": "Luyện tập",
+        "thoi_gian_goi_y": "15 đến 20 phút",
+        "hoat_dong": "Giáo viên tạo lớp, đọc mã lớp; học sinh vào chơi, giáo viên theo dõi bảng tiến độ và có thể tạm dừng, mở màn, gửi thông báo."
+      },
+      {
+        "giai_doan": "Củng cố",
+        "thoi_gian_goi_y": "5 đến 10 phút",
+        "hoat_dong": "Giáo viên xem mục 'câu học sinh sai nhiều nhất' và nội dung cả lớp hay sai, giảng lại những phần chưa đạt."
+      },
+      {
+        "giai_doan": "Sau giờ học",
+        "thoi_gian_goi_y": "tự học",
+        "hoat_dong": "Học sinh chơi tự do (không cần mã lớp) và dùng chức năng ôn lại các câu đã sai."
+      }
+    ],
+    "ghi_chu_thoi_gian": "Thời gian gợi ý là dự kiến của nhóm, chưa được thử với lớp thật.",
+    "dieu_kien_trien_khai": [
+      "Mỗi học sinh một thiết bị (điện thoại hoặc máy tính), hoặc chơi theo cặp, theo nhóm.",
+      "Cần kết nối Internet và trình duyệt hiện đại; không cần cài phần mềm.",
+      "Nếu nhà trường không cho dùng điện thoại: dùng phòng máy, hoặc giáo viên chiếu màn hình và mỗi nhóm dùng một thiết bị.",
+      "Chế độ chơi tự do không cần tài khoản, không cần mã lớp."
+    ],
+    "luu_y": [
+      "Hệ thống chỉ lưu biệt danh, điểm, tiến độ và các lỗi sai; nên cho học sinh dùng biệt danh, không dùng họ tên thật.",
+      "Xoá danh sách học sinh sau buổi học bằng nút trên trang giáo viên.",
+      "Nội dung do nhóm đối chiếu với sách giáo khoa nhưng chưa được giáo viên bộ môn thẩm định; giáo viên nên xem lại trước khi dùng."
+    ]
+  }
 }
